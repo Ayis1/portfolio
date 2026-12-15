@@ -44,7 +44,7 @@ function Hero() {
           size="display"
           intro="I'm Johannes, a full-stack developer in Aarhus. I specialise in React and TypeScript, and I'm just as at home in the backend and the database."
         >
-          Good design deserves a frontend to match
+          Good design deserves a developer to match
         </Heading>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <ButtonLink to="/projects">See my work</ButtonLink>

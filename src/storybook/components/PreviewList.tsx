@@ -1,4 +1,4 @@
-import { motion, useInView, useReducedMotion } from 'motion/react'
+import { motion, useInView, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import type { ElementType, ReactNode } from 'react'
 import { Link, useLocation, useViewTransitionState } from 'react-router'
@@ -75,9 +75,24 @@ export function PreviewList({ items, screenshots = true, autoPlay }: Props) {
     if (card) ul.scrollTo({ left: card.offsetLeft, behavior: calm ? 'auto' : 'smooth' })
   }, [active, calm])
 
+  // Where the row is right now, counted in cards: 1.5 is halfway between the second and the third.
+  // The marker under the cards follows it frame by frame, so it shows what is on the screen.
+  const at = useMotionValue(0)
+  const markerAt = useTransform(at, (n) => `calc(${n} * (100% + 0.5rem))`)
+
   // ...and when someone swipes, the card that comes to rest is the open one
   const resting = useRef(0)
   const follow = () => {
+    const row = list.current
+    if (row) {
+      // Where each card comes to rest. The last one can only go as far as the row scrolls.
+      const room = row.scrollWidth - row.clientWidth
+      const cards = [...row.children] as HTMLElement[]
+      const stops = cards.map((card) => Math.min(card.offsetLeft - cards[0].offsetLeft, room))
+      const next = stops.findIndex((stop) => stop > row.scrollLeft)
+      if (next <= 0) at.set(next === 0 ? 0 : cards.length - 1)
+      else at.set(next - 1 + (row.scrollLeft - stops[next - 1]) / (stops[next] - stops[next - 1]))
+    }
     clearTimeout(resting.current)
     resting.current = window.setTimeout(() => {
       const ul = list.current
@@ -128,7 +143,7 @@ export function PreviewList({ items, screenshots = true, autoPlay }: Props) {
             />
           ))}
         </ul>
-        <div className="mt-5 flex gap-2 @4xl:hidden">
+        <div className="relative mt-5 flex gap-2 @4xl:hidden">
           {items.map((item, i) => (
             <button
               key={item.title}
@@ -138,17 +153,23 @@ export function PreviewList({ items, screenshots = true, autoPlay }: Props) {
               onClick={() => setActive(i)}
               className="group/dot flex-1 py-3"
             >
-              <span className="relative block h-1 overflow-hidden rounded-full bg-line transition-colors group-hover/dot:bg-soft/40">
-                {i === active && (
-                  <span
-                    key={`${active}-${running}`}
-                    style={running ? { animation: `fill ${TURN}ms linear` } : undefined}
-                    className="absolute inset-0 origin-left rounded-full bg-accent"
-                  />
-                )}
-              </span>
+              <span className="block h-1 rounded-full bg-line transition-colors group-hover/dot:bg-soft/40" />
             </button>
           ))}
+          {/* One marker, a segment wide, where the row is. Playing by itself, it fills up until the next card. */}
+          <motion.span
+            aria-hidden
+            style={{ x: markerAt, width: `calc((100% - ${items.length - 1} * 0.5rem) / ${items.length})` }}
+            className={`pointer-events-none absolute top-3 left-0 h-1 overflow-hidden rounded-full ${running ? 'bg-accent/30' : 'bg-accent'}`}
+          >
+            {running && (
+              <span
+                key={active}
+                style={{ animation: `fill ${TURN}ms linear` }}
+                className="absolute inset-0 origin-left rounded-full bg-accent"
+              />
+            )}
+          </motion.span>
         </div>
         {screenshots && (
           <Preview to={current.to} shot={opening ? 'shot' : undefined}>
