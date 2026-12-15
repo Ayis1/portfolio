@@ -1,26 +1,35 @@
 import { useInView } from 'motion/react'
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Button } from '../storybook/tokens/Button/Button'
 import { Card } from '../storybook/tokens/Card/Card'
 import { Icon } from '../storybook/tokens/Icon/Icon'
 
 /* The same person, written the way two different systems want it. All of it is made up. */
-const person = { Name: 'Sam Holm', Phone: '12 34 56 78', Town: 'Aarhus' }
+const form = [
+  ['Name', 'Sam Holm'],
+  ['Phone', '12 34 56 78'],
+  ['Amount', '50,000 kr'],
+  ['Wants', 'Loan offer'],
+]
 const client = {
   name: 'Loan provider',
-  wants: 'Loan offer',
   result: 'The loan provider has a possible new customer, and the partner gets an answer.',
   lines: [
-    '"applicant": "Holm, Sam"',
-    '"tel": "004512345678"',
-    '"town": "Aarhus"',
+    '"first_name": "Sam"',
+    '"last_name": "Holm"',
+    '"phone": "+4512345678"',
+    '"amount": 50000',
     '"product": "loan"',
   ],
 }
+/** Which row of the form each line of JSON comes from. The name is split in two. */
+const from = [0, 0, 1, 2, 3]
 
 const TRAVEL = 1300
 const STAGGER = 160
-const ROWS = 4
+const ROWS = client.lines.length
+/** When each line lands: the rows leave the form one after another. */
+const arrival = (line: number) => TRAVEL + from[line] * STAGGER
 
 /** Follows one lead from a partner's form, through an integration, to the client's system. */
 export function LeadFlow() {
@@ -38,7 +47,7 @@ export function LeadFlow() {
     setLanded(0)
     setRun((n) => n + 1)
     timers.current = Array.from({ length: ROWS + 1 }, (_, i) =>
-      window.setTimeout(() => setLanded(i + 1), TRAVEL + i * STAGGER + (i === ROWS ? 350 : 0)),
+      window.setTimeout(() => setLanded(i + 1), i === ROWS ? arrival(ROWS - 1) + 350 : arrival(i)),
     )
   }, [])
 
@@ -47,7 +56,6 @@ export function LeadFlow() {
     return stop
   }, [seen, send])
 
-  const form = [...Object.entries(person), ['Wants', client.wants]]
   const done = landed > ROWS
 
   return (
@@ -61,13 +69,15 @@ export function LeadFlow() {
         </Button>
       </div>
 
-      <div className="mt-5 grid grid-cols-1 @2xl:grid-cols-[1fr_8rem_1.15fr]">
-        <section className="min-w-0 rounded-2xl bg-sunken px-4 pb-1">
+      <div className="mt-5 grid grid-cols-1 @2xl:grid-cols-[1fr_10rem_1.2fr]">
+        {/* One row fewer than the JSON, so it ends where its last row does */}
+        <section className="min-w-0 self-start rounded-2xl bg-sunken px-4 pb-1">
           <Head title="Partner's site" done={done} note="Accepted" />
           <dl>
             {form.map(([label, value]) => (
               <div
                 key={label}
+                data-from
                 className="flex h-13 items-center justify-between gap-4 border-t border-line"
               >
                 <dt className="text-soft">{label}</dt>
@@ -77,33 +87,14 @@ export function LeadFlow() {
           </dl>
         </section>
 
-        <div className="relative h-32 @2xl:h-auto">
-          {form.map(([label], i) => (
-            <span
-              key={label}
-              aria-hidden
-              style={{ '--row': i } as CSSProperties}
-              className="absolute inset-y-0 left-[calc(12.5%+var(--row)*25%)] w-0.5 bg-line @2xl:inset-x-0 @2xl:top-[calc(4.625rem+var(--row)*3.25rem)] @2xl:bottom-auto @2xl:left-0 @2xl:h-0.5 @2xl:w-auto"
-            >
-              {run > 0 && (
-                <span
-                  key={run}
-                  style={{ animationDelay: `${i * STAGGER}ms`, animationDuration: `${TRAVEL}ms` }}
-                  className="lead-dot absolute size-3 -translate-1/2 rounded-full bg-accent"
-                />
-              )}
-            </span>
-          ))}
-          <span className="absolute top-1/2 left-1/2 flex h-12 -translate-1/2 items-center rounded-2xl bg-text px-5 text-lg font-semibold tracking-tight text-canvas @2xl:top-[calc(50%+1.5rem)]">
-            Nodus
-          </span>
-        </div>
+        <Wires run={run} landed={landed} />
 
         <section className="min-w-0 rounded-2xl bg-sunken px-4 pb-1">
           <Head title="Client's system" done={landed >= ROWS} note="Received" />
           {client.lines.map((line, i) => (
             <div
               key={line}
+              data-to
               className="relative flex h-13 items-center border-t border-line font-mono text-sm whitespace-nowrap"
             >
               <span
@@ -140,6 +131,100 @@ function Head({ title, done, note }: HeadProps) {
       >
         <Icon name="check" strokeWidth={3} className="size-4.5" />
         <span className="@max-3xs:sr-only">{note}</span>
+      </span>
+    </div>
+  )
+}
+
+type Wire = { d: string; line: number }
+
+/**
+ * Curves from each row of the form, gathered into Nodus, and out to the lines they become. They
+ * are measured from the rows themselves, so they meet them at any width, side by side or stacked.
+ */
+function Wires({ run, landed }: { run: number; landed: number }) {
+  const area = useRef<HTMLDivElement>(null)
+  const pill = useRef<HTMLSpanElement>(null)
+  const [wires, setWires] = useState<Wire[]>([])
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      // The card it sits in. Found from here, since a parent's ref is not set yet when this first runs
+      const card = area.current?.closest('[data-part=card]')
+      const middle = area.current?.getBoundingClientRect()
+      const node = pill.current?.getBoundingClientRect()
+      if (!card || !middle || !node) return
+      const rows = [...card.querySelectorAll('[data-from]')].map((row) => row.getBoundingClientRect())
+      const lines = [...card.querySelectorAll('[data-to]')].map((row) => row.getBoundingClientRect())
+      const beside = rows[0].right <= middle.left + 1
+      // Where the wires go in and out of Nodus: a little apart, so they don't merge into one
+      const spread = (line: number) => (line - (ROWS - 1) / 2) * (beside ? 5 : 9)
+      setWires(
+        client.lines.map((_, line) => {
+          const row = rows[from[line]]
+          const to = lines[line]
+          if (beside) {
+            const y0 = row.top + row.height / 2 - middle.top
+            const y1 = node.top + node.height / 2 - middle.top + spread(line)
+            const y2 = to.top + to.height / 2 - middle.top
+            const a = node.left - middle.left
+            const b = node.right - middle.left
+            const w = middle.width
+            return {
+              line,
+              d: `M0 ${y0} C${a / 2} ${y0} ${a / 2} ${y1} ${a} ${y1} L${b} ${y1} C${(b + w) / 2} ${y1} ${(b + w) / 2} ${y2} ${w} ${y2}`,
+            }
+          }
+          // Stacked: the form is above and the JSON below, so the wires run down
+          const x0 = ((from[line] + 0.5) / rows.length) * middle.width
+          const x1 = node.left + node.width / 2 - middle.left + spread(line)
+          const x2 = ((line + 0.5) / lines.length) * middle.width
+          const a = node.top - middle.top
+          const b = node.bottom - middle.top
+          const h = middle.height
+          return {
+            line,
+            d: `M${x0} 0 C${x0} ${a / 2} ${x1} ${a / 2} ${x1} ${a} L${x1} ${b} C${x1} ${(b + h) / 2} ${x2} ${(b + h) / 2} ${x2} ${h}`,
+          }
+        }),
+      )
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    const card = area.current?.closest('[data-part=card]')
+    if (card) observer.observe(card)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div ref={area} aria-hidden className="relative h-36 @2xl:h-auto">
+      <svg className="absolute inset-0 size-full overflow-visible" fill="none" strokeWidth={2} strokeLinecap="round">
+        {wires.map(({ d, line }) => (
+          // A wire keeps its colour once its line has arrived, so the way each field went stays visible
+          <path
+            key={line}
+            d={d}
+            className={`transition-[stroke] duration-500 ${landed > line ? 'stroke-accent/45' : 'stroke-line'}`}
+          />
+        ))}
+      </svg>
+      {run > 0 &&
+        wires.map(({ d, line }) => (
+          <span
+            key={`${run}-${line}`}
+            style={{
+              offsetPath: `path('${d}')`,
+              animationDelay: `${from[line] * STAGGER}ms`,
+              animationDuration: `${TRAVEL}ms`,
+            }}
+            className="lead-dot absolute top-0 left-0 size-3 rounded-full bg-accent"
+          />
+        ))}
+      <span
+        ref={pill}
+        className="absolute top-1/2 left-1/2 z-10 flex h-10 -translate-1/2 items-center rounded-xl bg-text px-4 font-semibold tracking-tight text-canvas @2xl:top-[calc(50%+1.5rem)]"
+      >
+        Nodus
       </span>
     </div>
   )

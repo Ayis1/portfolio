@@ -362,46 +362,24 @@ html[data-slide]::view-transition-new(root) {
   }
 }
 
-/* A lead crosses the integration, and waits in the middle while it is rewritten */
+/* A lead crosses the integration along its wire, and waits inside Nodus while it is rewritten */
 .lead-dot {
-  left: 50%;
-  animation: lead-down ease-in-out both;
+  offset-rotate: 0deg;
+  animation: lead-travel ease-in-out both;
 }
-@container (min-width: 42rem) {
-  .lead-dot {
-    top: 50%;
-    animation-name: lead-across;
-  }
-}
-@keyframes lead-down {
+@keyframes lead-travel {
   from {
-    top: 0;
+    offset-distance: 0%;
   }
   40%,
   60% {
-    top: 50%;
+    offset-distance: 50%;
   }
   90% {
     opacity: 1;
   }
   to {
-    top: 100%;
-    opacity: 0;
-  }
-}
-@keyframes lead-across {
-  from {
-    left: 0;
-  }
-  40%,
-  60% {
-    left: 50%;
-  }
-  90% {
-    opacity: 1;
-  }
-  to {
-    left: 100%;
+    offset-distance: 100%;
     opacity: 0;
   }
 }
