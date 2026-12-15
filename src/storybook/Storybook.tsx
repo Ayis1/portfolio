@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react'
-import { useEffect, useRef, useState } from 'react'
+import { memo, startTransition, useCallback, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { useTheme } from '../theme'
 import { ChipGroup } from './components/ChipGroup'
@@ -21,6 +21,24 @@ export function Storybook() {
   const story = stories.find((s) => s.id === params.get('component')) ?? stories[0]
   const nav = useRef<HTMLElement>(null)
 
+  const select = (id: string) =>
+    setParams({ component: id }, { replace: true, preventScrollReset: true })
+
+  // The menu answers at once. The story it opens follows as soon as it is ready, so a big one
+  // never holds up the click.
+  const [chosen, setChosen] = useState(story.id)
+  const [shown, setShown] = useState(story.id)
+  if (shown !== story.id) {
+    setShown(story.id)
+    setChosen(story.id)
+  }
+  const latest = useRef(select)
+  latest.current = select
+  const pick = useCallback((id: string) => {
+    setChosen(id)
+    startTransition(() => latest.current(id))
+  }, [])
+
   // On small screens the list scrolls sideways. Keep the chosen one in view.
   useEffect(() => {
     const item = nav.current?.querySelector<HTMLElement>('[aria-current=true]')
@@ -31,10 +49,7 @@ export function Storybook() {
         top: item.offsetTop - nav.current.clientHeight / 2 + item.offsetHeight / 2,
         behavior: 'smooth',
       })
-  }, [story.id])
-
-  const select = (id: string) =>
-    setParams({ component: id }, { replace: true, preventScrollReset: true })
+  }, [chosen])
 
   // "Show the tokens" leaves this alone: in here, every part already has its own story.
   // A set height on large screens, whatever the story. The list and the story each scroll within it.
@@ -57,11 +72,13 @@ export function Storybook() {
                 <button
                   key={id}
                   type="button"
-                  aria-current={id === story.id}
-                  onClick={() => select(id)}
-                  className={`relative rounded-xl px-4 py-2 text-left text-lg whitespace-nowrap transition duration-150 ease-out ${id === story.id ? 'text-canvas delay-75' : 'hover:bg-raised hover:shadow-lift active:scale-[0.98] active:shadow-none'}`}
+                  aria-current={id === chosen}
+                  onClick={() => pick(id)}
+                  // Once picked, the hover look goes at once, so it never covers the marker gliding in.
+                  // Only the words fade, as the marker arrives under them.
+                  className={`relative rounded-xl px-4 py-2 text-left text-lg whitespace-nowrap duration-150 ease-out ${id === chosen ? 'text-canvas transition-[color] delay-75' : 'transition hover:bg-raised hover:shadow-lift active:scale-[0.98] active:shadow-none'}`}
                 >
-                  {id === story.id && <Marker id="story" radius={12} />}
+                  {id === chosen && <Marker id="story" radius={12} />}
                   {name}
                 </button>
               ))}
@@ -69,14 +86,14 @@ export function Storybook() {
           ))}
         </motion.nav>
       </div>
-      <Workbench key={story.id} story={story} onSelect={select} />
+      <Workbench key={story.id} story={story} onSelect={pick} />
     </Card>
   )
 }
 
 type WorkbenchProps = { story: Story; onSelect: (id: string) => void }
 
-function Workbench({ story, onSelect }: WorkbenchProps) {
+const Workbench = memo(function Workbench({ story, onSelect }: WorkbenchProps) {
   const names = Object.keys(story.states)
   const [args, setArgs] = useState(story.states[names[0]])
   const [picked, setPicked] = useState(names[0])
@@ -166,7 +183,7 @@ function Workbench({ story, onSelect }: WorkbenchProps) {
       </div>
     </div>
   )
-}
+})
 
 /** Links a component to the tokens inside it, and a token to what it is used in. */
 function Family({ story, onSelect }: WorkbenchProps) {

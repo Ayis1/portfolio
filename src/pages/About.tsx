@@ -1,5 +1,5 @@
 import { motion, useScroll, useSpring } from 'motion/react'
-import { useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { LeadFlow } from '../components/LeadFlow'
 import { TrackedBrand } from '../components/TrackedBrand'
 import { adtraction, earlierWork, education } from '../content'
@@ -47,18 +47,12 @@ export function About() {
             <Heading id="work" size="small">
               Work
             </Heading>
-            <Timeline>
-              <li className="relative pb-14 pl-7 md:pl-11">
-                <Dot />
-                <Adtraction />
-              </li>
-              {earlierWork.map((job) => (
-                <li key={job.where} className="relative pb-11 pl-7 last:pb-0 md:pl-11">
-                  <Dot />
-                  <Entry {...job} />
-                </li>
-              ))}
-            </Timeline>
+            <Timeline
+              stops={[
+                { key: adtraction.where, content: <Adtraction />, room: 'pb-14' },
+                ...earlierWork.map((job) => ({ key: job.where, content: <Entry {...job} /> })),
+              ]}
+            />
           </section>
 
           <section aria-labelledby="education" className="self-start lg:sticky lg:top-28">
@@ -136,13 +130,44 @@ function Adtraction() {
 const READ_TO = 0.7
 
 /** The line fills with colour as the page is read. */
-function Timeline({ children }: { children: ReactNode }) {
+type Stop = { key: string; content: ReactNode; room?: string }
+
+/**
+ * The line fills as the page is read, down to a line 70% of the way down the window. Each time it
+ * reaches a stop, the dot fills with a ripple, and the stop it is at sits on a card that glides
+ * along with it.
+ */
+function Timeline({ stops }: { stops: Stop[] }) {
   const box = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({
     target: box,
     offset: [`start ${READ_TO}`, `end ${READ_TO}`],
   })
   const scaleY = useSpring(scrollYProgress, { stiffness: 260, damping: 40 })
+
+  // How many dots the line has passed. Measured where the line itself is, so the two agree.
+  const [reached, setReached] = useState(0)
+  useEffect(() => {
+    const dots = [...box.current!.querySelectorAll<HTMLElement>('[data-stop-dot]')]
+    let frame = 0
+    const measure = () => {
+      frame = 0
+      const line = innerHeight * READ_TO
+      setReached(dots.filter((dot) => dot.getBoundingClientRect().top + dot.offsetHeight / 2 <= line).length)
+    }
+    const soon = () => {
+      if (!frame) frame = requestAnimationFrame(measure)
+    }
+    measure()
+    addEventListener('scroll', soon, { passive: true })
+    addEventListener('resize', soon)
+    return () => {
+      cancelAnimationFrame(frame)
+      removeEventListener('scroll', soon)
+      removeEventListener('resize', soon)
+    }
+  }, [])
+
   return (
     <div ref={box} className="relative mt-7 ml-[7px] border-l-2 border-line">
       <motion.span
@@ -150,26 +175,55 @@ function Timeline({ children }: { children: ReactNode }) {
         style={{ scaleY }}
         className="absolute inset-y-0 -left-0.5 w-0.5 origin-top bg-accent"
       />
-      <ol>{children}</ol>
+      <ol>
+        {stops.map(({ key, content, room = 'pb-11' }, i) => {
+          const here = i === reached - 1
+          return (
+            <li key={key} aria-current={here ? 'step' : undefined} className={`relative pl-9 last:pb-0 md:pl-11 ${room}`}>
+              <Dot reached={i < reached} here={here} />
+              {/* On phones the card reaches almost to the edge, so the words keep some room from it */}
+              <div className="relative isolate max-md:pr-3">
+                {here && (
+                  <motion.span
+                    aria-hidden
+                    layoutId="timeline-here"
+                    transition={{ type: 'spring', stiffness: 260, damping: 32 }}
+                    style={{ borderRadius: 28 }}
+                    className="absolute -inset-y-5 -right-2 -left-5 -z-10 bg-surface shadow-lift ring-1 ring-line md:-inset-x-6 md:-inset-y-6"
+                  />
+                )}
+                {content}
+              </div>
+            </li>
+          )
+        })}
+      </ol>
     </div>
   )
 }
 
-/** Fills when the line reaches it. */
-function Dot() {
+/** Fills with a ripple when the line reaches it, and keeps a soft ring while it is the stop the line is at. */
+function Dot({ reached, here }: { reached: boolean; here: boolean }) {
   return (
-    <motion.span
+    <span
       aria-hidden
-      initial="ahead"
-      whileInView="reached"
-      viewport={{ margin: `0px 0px -${Math.round((1 - READ_TO) * 100)}% 0px` }}
-      className="absolute top-1 -left-[9px] size-4 rounded-full border-2 border-soft bg-canvas"
+      data-stop-dot
+      className={`absolute top-1 -left-[9px] size-4 rounded-full border-2 bg-canvas transition-[border-color,box-shadow] duration-300 ${reached ? 'border-accent' : 'border-soft'} ${here ? 'ring-4 ring-accent/20 md:ring-6' : ''}`}
     >
       <motion.span
-        variants={{ ahead: { scale: 0 }, reached: { scale: 1 } }}
+        initial={false}
+        animate={{ scale: reached ? 1 : 0 }}
         transition={{ type: 'spring', stiffness: 500, damping: 22 }}
         className="absolute -inset-0.5 rounded-full bg-accent"
       />
-    </motion.span>
+      {reached && (
+        <motion.span
+          initial={{ scale: 1, opacity: 0.55 }}
+          animate={{ scale: 3.2, opacity: 0 }}
+          transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
+          className="absolute -inset-0.5 rounded-full bg-accent"
+        />
+      )}
+    </span>
   )
 }
