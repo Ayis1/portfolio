@@ -62,7 +62,7 @@ export function BothSides({ finished, drawing, label }: Props) {
       onPointerMove={onPointerMove}
       onPointerUp={onPointerEnd}
       onPointerCancel={onPointerEnd}
-      className="group relative h-[27rem] cursor-ew-resize touch-pan-y overflow-hidden select-none sm:h-[32rem]"
+      className="group relative h-[33rem] cursor-ew-resize touch-pan-y overflow-hidden select-none sm:h-[34rem]"
     >
       <div aria-hidden className="blueprint absolute inset-0 bg-sunken">
         {drawing}

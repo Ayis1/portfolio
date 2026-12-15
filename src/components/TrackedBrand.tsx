@@ -1,18 +1,22 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { BothSides } from './BothSides'
 
-/* A made-up brand, on a card like the ones partners browse on the Adtraction platform. */
+/*
+ * A made-up brand that this partner promotes already, on a card like the ones on the Adtraction
+ * platform: what it pays, what the partner's links have done for it, and a link for the next post.
+ */
 const brand = { name: 'Nordvik Outdoor', id: 4182, category: 'Sport & outdoors', rate: 0.12 }
 const number = new Intl.NumberFormat('en-GB')
 
-type Stats = { clicks: number; earned: number; last: string; changed: 'clicks' | 'sale' }
+/** beat counts the changes, so a number that changes can light up again each time. */
+type Stats = { clicks: number; earned: number; beat: number; changed: 'clicks' | 'sale' }
 
 /** Now and then someone clicks a link, and now and then a click turns into a sale. */
 function useTracking(): Stats {
   const [stats, setStats] = useState<Stats>({
     clicks: 1284,
     earned: 2912,
-    last: '7f3a9c',
+    beat: 0,
     changed: 'clicks',
   })
   useEffect(() => {
@@ -20,13 +24,13 @@ function useTracking(): Stats {
     const timer = setInterval(() => {
       if (document.hidden) return
       setStats((s) => {
-        const last = Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0')
+        const beat = s.beat + 1
         // About one click in four becomes a sale here, to give the demo something to show
         if (Math.random() < 0.25) {
           const order = 300 + Math.round(Math.random() * 600)
-          return { ...s, earned: s.earned + Math.round(order * brand.rate), last, changed: 'sale' }
+          return { ...s, earned: s.earned + Math.round(order * brand.rate), beat, changed: 'sale' }
         }
-        return { ...s, clicks: s.clicks + 1, last, changed: 'clicks' }
+        return { ...s, clicks: s.clicks + 1, beat, changed: 'clicks' }
       })
     }, 2200)
     return () => clearInterval(timer)
@@ -49,7 +53,7 @@ export function TrackedBrand() {
   )
 }
 
-const column = 'flex h-full flex-col items-center justify-center gap-6 px-6 pb-10'
+const column = 'flex h-full flex-col items-center justify-center gap-5 px-6 pb-10 sm:gap-6'
 
 function BrandCard({ stats, drawing }: { stats: Stats; drawing?: boolean }) {
   const card = useRef<HTMLDivElement>(null)
@@ -87,21 +91,29 @@ function BrandCard({ stats, drawing }: { stats: Stats; drawing?: boolean }) {
               <p className="truncate text-soft">{brand.category}</p>
             </Part>
           </div>
-          <Part name={`<Commission rate={${brand.rate}}>`} drawing={drawing} className="mt-5">
-            <p className="flex items-baseline gap-2">
-              <span className="text-4xl font-semibold tracking-tight">{brand.rate * 100}%</span>
-              <span className="text-soft">per sale</span>
-            </p>
-          </Part>
+          <div className="mt-5 flex items-center justify-between gap-3">
+            <Part name={`<Commission rate={${brand.rate}}>`} drawing={drawing}>
+              <p className="flex items-baseline gap-2 whitespace-nowrap">
+                <span className="text-3xl font-semibold tracking-tight sm:text-4xl">{brand.rate * 100}%</span>
+                <span className="text-soft">per sale</span>
+              </p>
+            </Part>
+            {/* This partner promotes the brand already, so the numbers below are its own */}
+            <Part name="<Badge>" drawing={drawing} edge="rounded-full">
+              <span className="flex h-7 items-center rounded-full bg-accent/15 px-3 text-sm font-medium text-accent">
+                Approved
+              </span>
+            </Part>
+          </div>
           <div className="mt-4 grid grid-cols-3 gap-2">
-            <Stat label="Clicks" value={number.format(stats.clicks)} beat={stats.changed === 'clicks' ? stats.last : ''} drawing={drawing} />
-            <Stat label="Earned" value={`${number.format(stats.earned)} kr`} beat={stats.changed === 'sale' ? stats.last : ''} drawing={drawing} />
+            <Stat label="Clicks" value={number.format(stats.clicks)} beat={stats.changed === 'clicks' ? stats.beat : 0} drawing={drawing} />
+            <Stat label="Earned" value={`${number.format(stats.earned)} kr`} beat={stats.changed === 'sale' ? stats.beat : 0} drawing={drawing} />
             {/* Changes with every click and every sale */}
-            <Stat label="EPC" value={`${epc} kr`} beat={stats.last} drawing={drawing} />
+            <Stat label="EPC" value={`${epc} kr`} beat={stats.beat} drawing={drawing} />
           </div>
           <Part name="<Button>" drawing={drawing} edge="rounded-xl" className="mt-5">
             <span className="flex h-11 items-center justify-center rounded-xl bg-text font-medium text-canvas">
-              Promote this brand
+              Copy tracking URL
             </span>
           </Part>
         </div>
@@ -109,17 +121,24 @@ function BrandCard({ stats, drawing }: { stats: Stats; drawing?: boolean }) {
 
       {/* Same height on both sides, so the card sits in the same place */}
       <div className="grid text-center">
-        <p className={`col-start-1 row-start-1 text-lg text-soft ${drawing ? 'invisible' : ''}`}>
-          Live numbers, from a brand partners can promote
+        <p className={`col-start-1 row-start-1 self-center text-lg text-soft ${drawing ? 'invisible' : ''}`}>
+          Live numbers, from a brand you promote
         </p>
-          <p className={`col-start-1 row-start-1 grid grid-cols-[auto_auto] justify-center gap-x-3 text-left font-mono text-sm whitespace-nowrap ${drawing ? '' : 'invisible'}`}>
-            <span className="text-right text-soft">GET</span> /brands/{brand.id}/stats
-            <span className="text-right text-soft">click</span>
-            <span key={stats.last} className="tick inline-block text-accent">
-              {stats.last}
-            </span>
-            <span className="text-right text-soft">epc</span> earned / clicks = {epc} kr
-          </p>
+          {/* The call behind the numbers: totals come back, and EPC is worked out from them in code */}
+          <pre
+            className={`col-start-1 row-start-1 justify-self-center text-left font-mono text-sm leading-snug ${drawing ? '' : 'invisible'}`}
+          >
+            <span className="text-soft">GET</span> /brands/{brand.id}/stats{'\n'}
+            {'{\n  '}
+            <span className="text-soft">"clicks"</span>:{' '}
+            <Beat on={stats.changed === 'clicks' ? stats.beat : 0}>{stats.clicks}</Beat>
+            {',\n  '}
+            <span className="text-soft">"earned"</span>:{' '}
+            <Beat on={stats.changed === 'sale' ? stats.beat : 0}>{stats.earned}</Beat>
+            {'\n}\n'}
+            epc = earned / clicks <span className="text-soft">{'// '}</span>
+            <Beat on={stats.beat}>{epc} kr</Beat>
+          </pre>
       </div>
     </div>
   )
@@ -151,7 +170,7 @@ function Part({ name, edge, drawing, grow, className = '', children }: PartProps
   )
 }
 
-type StatProps = { label: string; value: string; beat: string; drawing?: boolean }
+type StatProps = { label: string; value: string; beat: number; drawing?: boolean }
 
 /** A number that lights up for a moment when it changes. */
 function Stat({ label, value, beat, drawing }: StatProps) {
@@ -167,5 +186,14 @@ function Stat({ label, value, beat, drawing }: StatProps) {
         </p>
       </div>
     </Part>
+  )
+}
+
+/** A value in the drawing's response that ticks in, in the accent, when it has just changed. */
+function Beat({ on, children }: { on: number; children: ReactNode }) {
+  return (
+    <span key={on} className={`inline-block ${on ? 'tick text-accent' : ''}`}>
+      {children}
+    </span>
   )
 }
