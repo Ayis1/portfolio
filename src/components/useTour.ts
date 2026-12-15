@@ -137,22 +137,62 @@ export function useTour(
       await rest(900)
     }
 
+    /** Takes hold of the slider's thumb and drags it, so the value follows the cursor the whole way. */
+    const slide = async (to: number) => {
+      const input = box.querySelector<HTMLInputElement>('[data-sample=slider] input[type=range]')
+      if (!input || !onScreen(input)) return
+      const min = Number(input.min)
+      const max = Number(input.max)
+      const step = Number(input.step) || 1
+      // The middle of the thumb stops half a thumb (24px) short of each end
+      const spot = (value: number) => {
+        const area = box.getBoundingClientRect()
+        const track = input.getBoundingClientRect()
+        return {
+          x: track.left - area.left + 12 + ((value - min) / (max - min)) * (track.width - 24),
+          y: track.top - area.top + track.height / 2,
+        }
+      }
+      const start = spot(Number(input.value))
+      await glide(start.x, start.y, 420 + Math.hypot(start.x - at.x, start.y - at.y) * 1.1)
+      await rest(140)
+      place(0.82)
+      await rest(110)
+      // React hears about a new value through the input event, the same as from a real drag
+      const write = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!
+      const follow = () => {
+        const area = box.getBoundingClientRect()
+        const track = input.getBoundingClientRect()
+        const part = Math.min(1, Math.max(0, (area.left + at.x - track.left - 12) / (track.width - 24)))
+        const value = String(min + Math.round((part * (max - min)) / step) * step)
+        if (value === input.value) return
+        write.call(input, value)
+        input.dispatchEvent(new Event('input', { bubbles: true }))
+      }
+      const end = spot(to)
+      await glide(end.x, end.y, 500 + Math.abs(end.x - start.x) * 4, () => {
+        // Still held down while it moves
+        place(0.82)
+        follow()
+      })
+      await rest(120)
+      place()
+      await rest(900)
+    }
+
     const tour = async () => {
       await rest(700)
       for (;;) {
         await press('[data-sample=button] button')
         await rest(1500)
-        await press('[data-sample=rating] input[aria-label^="5 "]')
-        await rest(1000)
+        await slide(48)
         await drag(0, 2)
         await choose('size', 2)
         await choose('language', 0)
-        await press('[data-sample=rating] input[aria-label^="3 "]')
-        await rest(1000)
+        await slide(0)
         await drag(3, -1)
         await choose('theme', 2)
-        await press('[data-sample=rating] input[aria-label^="4 "]')
-        await rest(900)
+        await slide(20)
         await choose('language', 1)
         await choose('size', 1)
       }

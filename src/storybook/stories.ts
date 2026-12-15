@@ -21,7 +21,6 @@ import { menuItem } from './tokens/MenuItem.story'
 import { navItem } from './tokens/NavItem.story'
 import { point } from './tokens/Point.story'
 import { progressBar } from './tokens/ProgressBar.story'
-import { rating } from './tokens/Rating.story'
 import { screenshot } from './tokens/Screenshot.story'
 import { select } from './tokens/Select.story'
 import { shortcut } from './tokens/Shortcut.story'
@@ -64,7 +63,6 @@ export const storyGroups = [
       select,
       switchStory,
       slider,
-      rating,
       navItem,
       menuItem,
       layerMark,

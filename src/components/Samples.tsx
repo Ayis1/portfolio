@@ -7,13 +7,13 @@ import { ButtonDemo, buttonArgs } from '../storybook/tokens/Button.story'
 import { Card } from '../storybook/tokens/Card'
 import { Heading } from '../storybook/tokens/Heading'
 import { IconButton } from '../storybook/tokens/IconButton'
-import { Rating } from '../storybook/tokens/Rating'
+import { Slider } from '../storybook/tokens/Slider'
 import { ShowTokens } from './TokenView'
 import { useTour } from './useTour'
 
 /** Four stories that play by themselves until the visitor takes over. */
 export function Samples() {
-  const [rating, setRating] = useState(4)
+  const [radius, setRadius] = useState(12)
   const [paused, setPaused] = useState(false)
   const [busy, setBusy] = useState(false)
   const stage = useRef<HTMLDivElement>(null)
@@ -77,8 +77,16 @@ export function Samples() {
           <Sample id="button" name="Button" kind="Token">
             <ButtonDemo args={{ ...buttonArgs, size: 'medium' }} />
           </Sample>
-          <Sample id="rating" name="Rating" kind="Token">
-            <Rating label="How was it?" value={rating} onChange={setRating} inWords />
+          <Sample id="slider" name="Slider" kind="Token">
+            <div className="w-full max-w-xs">
+              {/* What the slider changes, so there is something to see while it moves */}
+              <div
+                aria-hidden
+                style={{ borderRadius: radius }}
+                className="mx-auto mb-7 size-24 bg-accent shadow-lift"
+              />
+              <Slider label="Corner radius" value={radius} onChange={setRadius} max={48} unit="px" />
+            </div>
           </Sample>
           <Sample id="submenu" name="Submenu" kind="Component">
             <SubmenuDemo args={{ icons: true, showValues: true, open: 'size' }} />

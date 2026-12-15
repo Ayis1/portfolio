@@ -5,13 +5,12 @@ import { BothSides } from './BothSides'
 const brand = { name: 'Nordvik Outdoor', id: 4182, category: 'Sport & outdoors', rate: 0.12 }
 const number = new Intl.NumberFormat('en-GB')
 
-type Stats = { clicks: number; sales: number; earned: number; last: string; changed: 'clicks' | 'sale' }
+type Stats = { clicks: number; earned: number; last: string; changed: 'clicks' | 'sale' }
 
 /** Now and then someone clicks a link, and now and then a click turns into a sale. */
 function useTracking(): Stats {
   const [stats, setStats] = useState<Stats>({
     clicks: 1284,
-    sales: 37,
     earned: 2912,
     last: '7f3a9c',
     changed: 'clicks',
@@ -25,7 +24,7 @@ function useTracking(): Stats {
         // About one click in four becomes a sale here, to give the demo something to show
         if (Math.random() < 0.25) {
           const order = 300 + Math.round(Math.random() * 600)
-          return { ...s, sales: s.sales + 1, earned: s.earned + Math.round(order * brand.rate), last, changed: 'sale' }
+          return { ...s, earned: s.earned + Math.round(order * brand.rate), last, changed: 'sale' }
         }
         return { ...s, clicks: s.clicks + 1, last, changed: 'clicks' }
       })
@@ -60,6 +59,7 @@ function BrandCard({ stats, drawing }: { stats: Stats; drawing?: boolean }) {
     observer.observe(card.current!)
     return () => observer.disconnect()
   }, [])
+  // Earnings per click, worked out from the two numbers beside it on the card
   const epc = (stats.earned / stats.clicks).toFixed(2)
 
   return (
@@ -77,7 +77,7 @@ function BrandCard({ stats, drawing }: { stats: Stats; drawing?: boolean }) {
           className={`rounded-3xl p-5 ${drawing ? 'border border-dashed border-accent' : 'border border-line bg-surface shadow-pop'}`}
         >
           <div className="flex items-center gap-3">
-            <Part name="<Logo>" drawing={drawing}>
+            <Part name="<Logo>" drawing={drawing} edge="rounded-2xl">
               <span className="grid size-12 place-items-center rounded-2xl bg-accent/15 text-xl font-semibold text-accent">
                 N
               </span>
@@ -95,10 +95,11 @@ function BrandCard({ stats, drawing }: { stats: Stats; drawing?: boolean }) {
           </Part>
           <div className="mt-4 grid grid-cols-3 gap-2">
             <Stat label="Clicks" value={number.format(stats.clicks)} beat={stats.changed === 'clicks' ? stats.last : ''} drawing={drawing} />
-            <Stat label="Sales" value={number.format(stats.sales)} beat={stats.changed === 'sale' ? stats.last : ''} drawing={drawing} />
             <Stat label="Earned" value={`${number.format(stats.earned)} kr`} beat={stats.changed === 'sale' ? stats.last : ''} drawing={drawing} />
+            {/* Changes with every click and every sale */}
+            <Stat label="EPC" value={`${epc} kr`} beat={stats.last} drawing={drawing} />
           </div>
-          <Part name="<Button>" drawing={drawing} className="mt-5">
+          <Part name="<Button>" drawing={drawing} edge="rounded-xl" className="mt-5">
             <span className="flex h-11 items-center justify-center rounded-xl bg-text font-medium text-canvas">
               Promote this brand
             </span>
@@ -117,7 +118,7 @@ function BrandCard({ stats, drawing }: { stats: Stats; drawing?: boolean }) {
             <span key={stats.last} className="tick inline-block text-accent">
               {stats.last}
             </span>
-            <span className="text-right text-soft">epc</span> earned / clicks = {epc}
+            <span className="text-right text-soft">epc</span> earned / clicks = {epc} kr
           </p>
       </div>
     </div>
@@ -126,6 +127,8 @@ function BrandCard({ stats, drawing }: { stats: Stats; drawing?: boolean }) {
 
 type PartProps = {
   name: string
+  /** For a part with a box of its own: the outline follows its edge, so it is drawn at its real size. */
+  edge?: string
   drawing?: boolean
   grow?: boolean
   className?: string
@@ -133,12 +136,12 @@ type PartProps = {
 }
 
 /** On the drawing, each part is an outline with its name, over a faint copy of what it holds. */
-function Part({ name, drawing, grow, className = '', children }: PartProps) {
+function Part({ name, edge, drawing, grow, className = '', children }: PartProps) {
   return (
     <div className={`relative ${grow ? 'min-w-0 flex-1' : ''} ${className}`}>
       <div className={drawing ? 'opacity-15' : ''}>{children}</div>
       {drawing && (
-        <span className="absolute -inset-1 rounded-xl border border-dashed border-accent/70">
+        <span className={`absolute border border-dashed border-accent/70 ${edge ? `inset-0 ${edge}` : '-inset-1 rounded-xl'}`}>
           <span className="absolute -top-2 left-2 bg-sunken px-1 font-mono text-[11px] leading-4 whitespace-nowrap text-accent">
             {name}
           </span>
@@ -153,7 +156,7 @@ type StatProps = { label: string; value: string; beat: string; drawing?: boolean
 /** A number that lights up for a moment when it changes. */
 function Stat({ label, value, beat, drawing }: StatProps) {
   return (
-    <Part name="<Stat>" drawing={drawing}>
+    <Part name="<Stat>" drawing={drawing} edge="rounded-xl">
       <div className="rounded-xl bg-sunken px-3 py-2">
         <p className="text-sm text-soft">{label}</p>
         <p
