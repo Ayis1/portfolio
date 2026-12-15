@@ -2,7 +2,7 @@ import { ProjectCard } from '../components/ProjectCard'
 import { Skills } from '../components/Skills'
 import { ShowTokens } from '../components/TokenView'
 import { projects, repo } from '../content'
-import { ButtonLink } from '../storybook/tokens/Button'
+import { IconButton } from '../storybook/tokens/IconButton'
 import { Storybook } from '../storybook/Storybook'
 import { PageTitle } from './Pages'
 import { Heading } from '../storybook/tokens/Heading'
@@ -38,9 +38,7 @@ export function Projects() {
           </Heading>
           <div className="flex flex-wrap gap-3">
             <ShowTokens variant="secondary" />
-            <ButtonLink to={repo} variant="secondary" icon="code">
-              See the code
-            </ButtonLink>
+            <IconButton href={repo} icon="github" label="See the code on GitHub" variant="outlined" size="large" />
           </div>
         </div>
         <div className="mt-10 max-md:-mx-2 md:mt-14">

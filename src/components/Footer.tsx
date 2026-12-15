@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { email, repo } from '../content'
 import { Button, ButtonLink } from '../storybook/tokens/Button'
 import { Icon } from '../storybook/tokens/Icon'
+import { IconButton } from '../storybook/tokens/IconButton'
 import { showToast } from '../toast'
 import { ShowTokens } from './TokenView'
 
@@ -37,16 +38,14 @@ export function Footer() {
           <p>
             Johannes Pedersen, Aarhus. <LocalTime />
           </p>
-          <nav aria-label="Footer" className="-mr-4 flex flex-wrap">
+          <nav aria-label="Footer" className="-mr-4 flex flex-wrap items-center">
             <ButtonLink to="/projects" variant="quiet" size="small">
               Projects & skills
             </ButtonLink>
             <ButtonLink to="/about" variant="quiet" size="small">
               About
             </ButtonLink>
-            <ButtonLink to={repo} variant="quiet" size="small">
-              The code on GitHub
-            </ButtonLink>
+            <IconButton href={repo} icon="github" label="See the code on GitHub" size="small" />
           </nav>
         </div>
       </div>

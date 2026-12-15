@@ -27,6 +27,8 @@ type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {
   size?: IconButtonSize
   variant?: IconButtonVariant
   round?: boolean
+  /** Makes it a link. One to another site opens in a new tab. */
+  href?: string
 } & (
     | { icon: IconName; children?: never }
     /** A drawing of its own, for a button that needs more than an icon. */
@@ -42,18 +44,37 @@ export function IconButton({
   round,
   tooltip,
   className = '',
+  href,
   ...rest
 }: Props) {
-  const button = (
+  const look = `group/act grid shrink-0 place-items-center transition duration-150 ease-out active:scale-90 active:shadow-none disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40 ${sizes[size].box} ${round ? 'rounded-full' : sizes[size].corners} ${variants[variant]} ${className}`
+  const inside = icon ? <Icon name={icon} className={size === 'small' ? 'size-4.5' : 'size-5'} /> : children
+  const away = href?.startsWith('http') && { target: '_blank', rel: 'noreferrer' }
+  const button = href ? (
+    // A disabled link has nowhere to go, so it keeps no address
+    <a
+      data-part="icon-button"
+      href={rest.disabled ? undefined : href}
+      role={rest.disabled ? 'link' : undefined}
+      aria-disabled={rest.disabled || undefined}
+      aria-label={label}
+      title={tooltip ? undefined : label}
+      className={look}
+      onClick={rest.onClick as never}
+      {...away}
+    >
+      {inside}
+    </a>
+  ) : (
     <button
       data-part="icon-button"
       type="button"
       aria-label={label}
       title={tooltip ? undefined : label}
-      className={`group/act grid shrink-0 place-items-center transition duration-150 ease-out active:scale-90 active:shadow-none disabled:pointer-events-none disabled:opacity-40 ${sizes[size].box} ${round ? 'rounded-full' : sizes[size].corners} ${variants[variant]} ${className}`}
+      className={look}
       {...rest}
     >
-      {icon ? <Icon name={icon} className={size === 'small' ? 'size-4.5' : 'size-5'} /> : children}
+      {inside}
     </button>
   )
   if (!tooltip) return button

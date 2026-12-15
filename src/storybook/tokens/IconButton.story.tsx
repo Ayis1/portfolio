@@ -1,9 +1,10 @@
+import { repo } from '../../content'
 import { jsx } from '../jsx'
 import type { Story } from '../types'
 import type { IconName } from './Icon'
 import { IconButton, type IconButtonSize, type IconButtonVariant } from './IconButton'
 
-const base = { icon: 'trash', label: 'Delete', variant: 'plain', size: 'medium', round: false, tooltip: '', disabled: false }
+const base = { icon: 'trash', label: 'Delete', variant: 'plain', size: 'medium', round: false, tooltip: '', disabled: false, link: false }
 
 export const iconButton: Story = {
   id: 'icon-button',
@@ -15,13 +16,14 @@ export const iconButton: Story = {
       name: 'icon',
       label: 'Icon',
       type: 'choice',
-      options: ['trash', 'close', 'plus', 'download', 'search', 'moon', 'up'],
+      options: ['trash', 'close', 'plus', 'download', 'search', 'moon', 'up', 'eye', 'github'],
     },
     { name: 'label', label: 'Label', type: 'text', maxLength: 30 },
     { name: 'variant', label: 'Variant', type: 'choice', options: ['plain', 'outlined', 'glass', 'floating'] },
     { name: 'size', label: 'Size', type: 'choice', options: ['small', 'medium', 'large'] },
     { name: 'round', label: 'Round', type: 'toggle' },
     { name: 'tooltip', label: 'Tooltip', type: 'text', maxLength: 80 },
+    { name: 'link', label: 'Link', type: 'toggle', hint: 'Leads to the code for this site' },
     { name: 'disabled', label: 'Disabled', type: 'toggle' },
   ],
   states: {
@@ -31,6 +33,7 @@ export const iconButton: Story = {
     Floating: { ...base, icon: 'up', label: 'Back to the top', variant: 'floating', size: 'large', round: true },
     'With a tooltip': { ...base, icon: 'download', label: 'Download', variant: 'outlined', tooltip: 'Saves a copy as a PDF' },
     Small: { ...base, icon: 'close', label: 'Close', size: 'small' },
+    Link: { ...base, icon: 'github', label: 'See the code on GitHub', variant: 'outlined', size: 'large', link: true },
     Disabled: { ...base, variant: 'outlined', disabled: true },
   },
   render: (a) => (
@@ -42,7 +45,8 @@ export const iconButton: Story = {
       round={Boolean(a.round)}
       tooltip={a.tooltip ? String(a.tooltip) : undefined}
       disabled={Boolean(a.disabled)}
+      href={a.link ? repo : undefined}
     />
   ),
-  code: (a) => jsx('IconButton', a),
+  code: ({ link, ...a }) => jsx('IconButton', { ...a, href: link ? repo : '' }),
 }
