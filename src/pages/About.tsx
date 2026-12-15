@@ -134,8 +134,7 @@ type Stop = { key: string; content: ReactNode; room?: string }
 
 /**
  * The line fills as the page is read, down to a line 70% of the way down the window. Each time it
- * reaches a stop, the dot fills with a ripple, and the stop it is at sits on a card that glides
- * along with it.
+ * reaches a stop, the dot fills with a ripple, and keeps a soft ring while it is the stop the line is at.
  */
 function Timeline({ stops }: { stops: Stop[] }) {
   const box = useRef<HTMLDivElement>(null)
@@ -179,21 +178,9 @@ function Timeline({ stops }: { stops: Stop[] }) {
         {stops.map(({ key, content, room = 'pb-11' }, i) => {
           const here = i === reached - 1
           return (
-            <li key={key} aria-current={here ? 'step' : undefined} className={`relative pl-9 last:pb-0 md:pl-11 ${room}`}>
+            <li key={key} aria-current={here ? 'step' : undefined} className={`relative pl-7 last:pb-0 md:pl-11 ${room}`}>
               <Dot reached={i < reached} here={here} />
-              {/* On phones the card reaches almost to the edge, so the words keep some room from it */}
-              <div className="relative isolate max-md:pr-3">
-                {here && (
-                  <motion.span
-                    aria-hidden
-                    layoutId="timeline-here"
-                    transition={{ type: 'spring', stiffness: 260, damping: 32 }}
-                    style={{ borderRadius: 28 }}
-                    className="absolute -inset-y-5 -right-2 -left-5 -z-10 bg-surface shadow-lift ring-1 ring-line md:-inset-x-6 md:-inset-y-6"
-                  />
-                )}
-                {content}
-              </div>
+              {content}
             </li>
           )
         })}
