@@ -8,7 +8,7 @@ import { ShowTokens } from './TokenView'
 
 const LINES = [
   ["Let's", 'build'],
-  ['something', 'good'],
+  ['something', 'together'],
 ]
 const LIGHT = 300
 const HEAVY = 860
@@ -22,11 +22,11 @@ export function Footer() {
     <footer className="relative overflow-hidden border-t border-line bg-sunken">
       <div className="page pt-20 pb-8 md:pt-28">
         <Wordmark />
-        <div className="mt-12 grid items-end gap-x-16 gap-y-12 md:mt-16 lg:grid-cols-[1fr_26rem]">
-          <Contact />
-          <div>
+          <div className="mt-12 grid items-end gap-x-16 gap-y-12 md:mt-16 lg:grid-cols-[1fr_26rem]">
+            <Contact />
+            <div>
             <p className="text-lg text-pretty text-soft">
-              Even this footer is built from my storybook. Show the tokens to see which parts, here
+              This footer is built from my storybook too. Show the tokens to see which parts, here
               and on the rest of the page.
             </p>
             <div className="mt-4">
@@ -154,8 +154,8 @@ function Wordmark() {
   return (
     <h2
       ref={box}
-      aria-label="Let's build something good"
-      className="text-[clamp(2.6rem,10.4vw,10.5rem)] leading-[0.92] font-light tracking-[-0.045em] select-none"
+      aria-label="Let's build something together"
+      className="text-[clamp(2.4rem,9.4vw,8.75rem)] leading-[0.92] font-light tracking-[-0.045em] select-none"
     >
       {LINES.map((words, line) => (
         <span key={line} aria-hidden className="flex w-fit max-w-full flex-wrap gap-x-[0.24em]">
@@ -194,7 +194,7 @@ function Contact() {
   }
   return (
     <div>
-      <p className="text-lg text-soft">Got something worth building? Write to me.</p>
+      <p className="text-lg text-soft">Got an idea, or just want to say hi? Send me an email.</p>
       <a
         href={`mailto:${email}`}
         className="group/act mt-2 inline-flex items-center gap-[0.4em] text-[clamp(1.2rem,2.6vw,2.25rem)] tracking-tight break-all transition-colors duration-200 hover:text-accent"

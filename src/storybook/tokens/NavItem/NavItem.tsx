@@ -4,7 +4,7 @@ import { Link, NavLink } from 'react-router'
 import { Icon, type IconName } from '../Icon/Icon'
 
 const look =
-  'relative isolate flex h-11 items-center gap-2 rounded-full px-2.5 whitespace-nowrap transition-colors duration-200 not-aria-[current=page]:hover:bg-text/5 max-sm:gap-1.5 max-sm:text-sm sm:px-4'
+  'relative isolate flex h-11 items-center gap-2 rounded-full px-2.5 whitespace-nowrap select-none transition-colors duration-200 not-aria-[current=page]:hover:bg-text/5 max-sm:gap-1.5 max-sm:text-sm sm:px-4'
 
 type Props = {
   icon: IconName

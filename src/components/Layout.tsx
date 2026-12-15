@@ -20,7 +20,7 @@ function Home({ lifted }: { lifted: boolean }) {
       to="/"
       viewTransition
       aria-label="Johannes Pedersen, front page"
-      className="group relative flex h-12 min-w-12 items-center rounded-full text-lg font-semibold tracking-tight whitespace-nowrap"
+      className="group relative flex h-12 min-w-12 items-center rounded-full text-lg font-semibold tracking-tight whitespace-nowrap select-none"
     >
       <span
         className={`lift transition-[opacity,translate] max-sm:hidden ${EASE} ${lifted ? 'translate-x-10 opacity-0' : ''}`}
@@ -48,6 +48,7 @@ function Portrait() {
         alt=""
         width={42}
         height={42}
+        draggable={false}
         className="relative size-10.5 rounded-full border-2 border-surface object-cover"
       />
     </span>
