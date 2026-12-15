@@ -281,7 +281,9 @@ export function LayerStack({ apart }: { apart: boolean }) {
       onPointerMove={moveDrag}
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
-      className={`grid h-full touch-pan-y place-items-center select-none [perspective:1800px] ${apart ? 'cursor-grab active:cursor-grabbing' : ''}`}
+      // The card is wider than a phone before it is scaled down. The column stays as wide as the space,
+      // so the card is centred in it instead of starting at its left edge
+      className={`grid h-full grid-cols-[minmax(0,1fr)] touch-pan-y place-items-center select-none [perspective:1800px] ${apart ? 'cursor-grab active:cursor-grabbing' : ''}`}
     >
       <div className="scale-[0.62] transform-3d sm:scale-90 lg:scale-[0.82] xl:scale-100 2xl:scale-[1.12] [@media(min-width:64rem)_and_(max-height:50rem)]:scale-[0.78]">
         <motion.div
