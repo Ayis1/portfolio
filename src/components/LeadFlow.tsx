@@ -70,8 +70,8 @@ export function LeadFlow() {
       </div>
 
       <div className="mt-5 grid grid-cols-1 @2xl:grid-cols-[1fr_10rem_1.2fr]">
-        {/* One row fewer than the JSON, so it ends where its last row does */}
-        <section className="min-w-0 self-start rounded-2xl bg-sunken px-4 pb-1">
+        {/* One row fewer than the JSON, so it is shorter. Centred, both sets of rows centre on Nodus. */}
+        <section className="min-w-0 rounded-2xl bg-sunken px-4 pb-1 @2xl:self-center">
           <Head title="Partner's site" done={done} note="Accepted" />
           <dl>
             {form.map(([label, value]) => (
@@ -222,7 +222,7 @@ function Wires({ run, landed }: { run: number; landed: number }) {
         ))}
       <span
         ref={pill}
-        className="absolute top-1/2 left-1/2 z-10 flex h-10 -translate-1/2 items-center rounded-xl bg-text px-4 font-semibold tracking-tight text-canvas @2xl:top-[calc(50%+1.5rem)]"
+        className="absolute top-1/2 left-1/2 z-10 flex h-10 -translate-1/2 items-center rounded-xl bg-text px-4 font-semibold tracking-tight text-canvas @2xl:top-[calc(50%+1.375rem)]"
       >
         Nodus
       </span>
