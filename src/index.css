@@ -151,8 +151,10 @@ html.shot-handover [data-shot] {
   animation-timing-function: cubic-bezier(0.3, 0.9, 0.3, 1);
 }
 
-/* The header stays put and live while the page changes, so the mark can glide along it */
-[data-header] {
+/* The header stays put and live while the page changes, so the mark can glide along it.
+   Named only while a page is changing: a named element walls in the glass inside it, so it can't blur the page.
+   A new theme opens over everything at once, header included, so it is left out of that. */
+html:active-view-transition:not(.theme-change) [data-header] {
   view-transition-name: site-header;
 }
 ::view-transition-old(site-header) {

@@ -7,7 +7,7 @@ const base = {
   label: 'Language',
   icon: 'globe',
   detail: 'English',
-  shortcut: '',
+  shortcut: 'none',
   leadsOn: true,
   checked: false,
   danger: false,
@@ -28,9 +28,9 @@ export const menuItem: Story = {
       options: ['none', 'search', 'globe', 'text', 'sun', 'trash', 'exit'],
     },
     { name: 'detail', label: 'Detail', type: 'text', maxLength: 16 },
-    { name: 'shortcut', label: 'Shortcut, like ctrl+f', type: 'text', maxLength: 24 },
-    { name: 'leadsOn', label: 'Leads to a submenu', type: 'toggle' },
-    { name: 'checked', label: 'Checked', type: 'toggle' },
+    { name: 'shortcut', label: 'Shortcut', type: 'choice', options: ['none', 'mod+F', 'mod+shift+N', 'esc'], when: (a) => !a.leadsOn },
+    { name: 'leadsOn', label: 'Leads to a submenu', type: 'toggle', when: (a) => !a.checked },
+    { name: 'checked', label: 'Checked', type: 'toggle', hint: 'For a choice inside a submenu', when: (a) => !a.leadsOn },
     { name: 'danger', label: 'Danger', type: 'toggle' },
     { name: 'disabled', label: 'Disabled', type: 'toggle' },
   ],
@@ -52,7 +52,7 @@ export const menuItem: Story = {
       <MenuItem
         icon={a.icon === 'none' ? undefined : (a.icon as IconName)}
         detail={String(a.detail)}
-        shortcut={String(a.shortcut)}
+        shortcut={a.shortcut === 'none' || a.leadsOn ? undefined : String(a.shortcut)}
         leadsOn={Boolean(a.leadsOn)}
         checked={Boolean(a.checked)}
         danger={Boolean(a.danger)}
@@ -62,5 +62,6 @@ export const menuItem: Story = {
       </MenuItem>
     </div>
   ),
-  code: ({ label, ...a }) => jsx('MenuItem', a, String(label || 'Label')),
+  code: ({ label, ...a }) =>
+    jsx('MenuItem', { ...a, shortcut: a.leadsOn ? '' : a.shortcut }, String(label || 'Label')),
 }

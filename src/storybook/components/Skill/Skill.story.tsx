@@ -13,7 +13,7 @@ export const skill: Story = {
   controls: [
     { name: 'group', label: 'Group', type: 'choice', options: skills.map((s) => s.title) },
     { name: 'active', label: 'Active', type: 'toggle', hint: 'The one the diagram shows' },
-    { name: 'pointer', label: 'Active on hover', type: 'toggle', hint: 'Off on this site, where scrolling decides' },
+    { name: 'pointer', label: 'Active on hover', type: 'toggle', hint: 'Off on this site, where scrolling decides', when: (a) => !a.active || Boolean(a.pointer) },
   ],
   states: {
     Active: base,

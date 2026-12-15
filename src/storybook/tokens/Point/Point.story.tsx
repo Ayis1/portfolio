@@ -20,8 +20,8 @@ export const point: Story = {
     { name: 'title', label: 'Title', type: 'text', maxLength: 40 },
     { name: 'text', label: 'Text', type: 'text', maxLength: 140 },
     { name: 'mark', label: 'Mark', type: 'choice', options: ['none', 'line', 'number'] },
-    { name: 'number', label: 'Number', type: 'range', min: 1, max: 9 },
-    { name: 'beside', label: 'Number beside the words', type: 'toggle' },
+    { name: 'number', label: 'Number', type: 'range', min: 1, max: 9, when: (a) => a.mark === 'number' },
+    { name: 'beside', label: 'Number beside the words', type: 'toggle', when: (a) => a.mark === 'number' },
   ],
   states: {
     'With a line': base,

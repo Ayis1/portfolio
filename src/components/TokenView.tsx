@@ -37,7 +37,6 @@ export function TokenSwitch() {
         align: 'end',
         delay: 0,
       }}
-      className={shown ? 'bg-text! text-canvas inset-ring-text!' : ''}
       onClick={() => showTokens(!shown)}
     />
   )

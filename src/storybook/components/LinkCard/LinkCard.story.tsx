@@ -23,7 +23,7 @@ export const linkCard: Story = {
     { name: 'label', label: 'Label', type: 'text', maxLength: 30 },
     { name: 'text', label: 'Text', type: 'text', maxLength: 160 },
     { name: 'wide', label: 'Wide', type: 'toggle' },
-    { name: 'points', label: 'Points', type: 'toggle', hint: 'On wide cards, when there is room' },
+    { name: 'points', label: 'Points', type: 'toggle', hint: 'When there is room beside the picture', when: (a) => Boolean(a.wide) },
   ],
   states: {
     Default: base,
@@ -41,12 +41,11 @@ export const linkCard: Story = {
       />
     </div>
   ),
-  code: ({ points, text: _, ...a }) =>
+  code: ({ points, ...a }) =>
     jsx('LinkCard', {
       to: '/projects/adtraction-website',
       image: '{shot.src}',
       ...a,
-      text: '{project.line}',
-      points: points ? '{points}' : '',
+      points: points && a.wide ? '{points}' : '',
     }),
 }

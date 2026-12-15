@@ -21,7 +21,7 @@ function SearchMenuDemo({ args }: { args: Args }) {
       <SearchMenu
         label="Search commands"
         items={items}
-        placeholder={String(args.placeholder)}
+        placeholder={String(args.placeholder || 'Search')}
         loading={Boolean(args.loading)}
         initialQuery={String(args.initialQuery)}
         grouped={Boolean(args.grouped)}

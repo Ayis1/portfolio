@@ -1,5 +1,7 @@
 import { Link, Outlet, ScrollRestoration } from 'react-router'
 import { useWhere } from '../transitions'
+import { repo } from '../content'
+import { IconButton } from '../storybook/tokens/IconButton/IconButton'
 import portrait from '../assets/portrait.webp'
 import { useScrolledPast } from '../scroll'
 import { NavItem } from '../storybook/tokens/NavItem/NavItem'
@@ -85,8 +87,16 @@ export function Layout() {
                 </NavItem>
               ))}
             </nav>
-            {/* Phones have no room for it up here. The button is further down every page. */}
-            <span className="max-sm:hidden">
+            {/* Phones have no room for these up here. Both are in the footer, and the tokens further down every page. */}
+            <span className="flex items-center gap-1.5 max-sm:hidden">
+              <IconButton
+                href={repo}
+                variant="glass"
+                round
+                icon="github"
+                label="See the code on GitHub"
+                tooltip={{ text: 'See the code for this site on GitHub', side: 'bottom', align: 'end', delay: 0 }}
+              />
               <TokenSwitch />
             </span>
             <ThemeToggle />

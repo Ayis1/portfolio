@@ -1,4 +1,5 @@
-import { repo } from '../../../content'
+import { Glass } from '../../../components/Glass'
+import { projects, repo } from '../../../content'
 import { jsx } from '../../jsx'
 import type { Story } from '../../types'
 import type { IconName } from '../Icon/Icon'
@@ -36,7 +37,8 @@ export const iconButton: Story = {
     Link: { ...base, icon: 'github', label: 'See the code on GitHub', variant: 'outlined', size: 'large', link: true },
     Disabled: { ...base, variant: 'outlined', disabled: true },
   },
-  render: (a) => (
+  render: (a) => {
+    const button = (
     <IconButton
       icon={a.icon as IconName}
       label={String(a.label || 'Label')}
@@ -47,6 +49,20 @@ export const iconButton: Story = {
       disabled={Boolean(a.disabled)}
       href={a.link ? repo : undefined}
     />
-  ),
+    )
+    if (a.variant !== 'glass') return button
+    // Glass takes on what is behind it, so it gets something to sit on, like the header does
+    return (
+      <div className="relative grid h-56 w-full max-w-md place-items-center overflow-hidden rounded-2xl">
+        <img src={projects[1].shots[0].src} alt="" className="absolute inset-0 size-full object-cover object-top" />
+        <div className="relative isolate flex rounded-full p-2">
+          <span className="absolute inset-0 -z-10 rounded-full">
+            <Glass />
+          </span>
+          {button}
+        </div>
+      </div>
+    )
+  },
   code: ({ link, ...a }) => jsx('IconButton', { ...a, href: link ? repo : '' }),
 }

@@ -13,7 +13,8 @@ function Menu({ args, set }: { args: Args; set: SetArg }) {
   // Its own mark, so it never glides over to the menu at the top of the page
   const mark = useId()
   return (
-    <nav aria-label="Sample" className="flex flex-wrap justify-center gap-1 rounded-full border border-line p-2">
+    // It stays one row, like the menu at the top: with too little room it scrolls instead of wrapping
+    <nav aria-label="Sample" className="flex max-w-full gap-1 overflow-x-auto rounded-full border border-line p-2 [scrollbar-width:none]">
       {pages.slice(0, Number(args.count)).map(({ name, icon }) => (
         <NavItem
           key={name}

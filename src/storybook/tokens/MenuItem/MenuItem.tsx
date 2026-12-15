@@ -45,8 +45,9 @@ export function MenuItem({
           className={`size-5 ${danger ? '' : 'text-soft group-hover/act:text-text'}`}
         />
       )}
-      <span className="min-w-0 flex-1 truncate">{children}</span>
-      {detail && <span className="truncate text-soft">{detail}</span>}
+      <span className="min-w-24 flex-1 truncate">{children}</span>
+      {/* The label comes first, so a long detail gives way before it does */}
+      {detail && <span className="max-w-1/2 truncate text-soft">{detail}</span>}
       {shortcut && <Shortcut keys={shortcut} />}
       {checked && <Icon name="check" strokeWidth={3} className="size-5 text-accent" />}
       {leadsOn && (

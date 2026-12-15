@@ -57,7 +57,7 @@ export function TextField({
           aria-invalid={Boolean(error)}
           aria-describedby={note ? `${id}-note` : undefined}
           onChange={(e) => onChange(e.target.value)}
-          className={`h-full min-w-0 flex-1 rounded-xl bg-transparent text-lg outline-none placeholder:text-soft ${icon ? 'pl-3' : 'pl-4'}`}
+          className={`h-full min-w-0 flex-1 rounded-xl bg-transparent text-lg text-ellipsis outline-none placeholder:text-soft ${icon ? 'pl-3' : 'pl-4'}`}
           {...rest}
         />
         {password ? (

@@ -12,7 +12,7 @@ export const statusBadge: Story = {
   controls: [
     { name: 'tone', label: 'Tone', type: 'choice', options: ['neutral', 'success', 'error'] },
     { name: 'size', label: 'Size', type: 'choice', options: ['small', 'large'] },
-    { name: 'text', label: 'Text instead of the icon', type: 'text', maxLength: 4 },
+    { name: 'text', label: 'Text instead of the icon', type: 'text', maxLength: 3 },
   ],
   states: {
     Success: base,

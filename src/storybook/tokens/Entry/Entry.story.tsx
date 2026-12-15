@@ -18,6 +18,7 @@ export const entry: Story = {
     { name: 'when', label: 'When', type: 'text', maxLength: 40 },
     { name: 'where', label: 'Where', type: 'text', maxLength: 50 },
     { name: 'what', label: 'What', type: 'text', maxLength: 50 },
+    { name: 'body', label: 'Text', type: 'text', maxLength: 200 },
     { name: 'size', label: 'Size', type: 'choice', options: ['medium', 'large'] },
   ],
   states: {

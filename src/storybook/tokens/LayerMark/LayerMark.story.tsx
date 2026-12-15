@@ -20,5 +20,5 @@ export const layerMark: Story = {
   render: (a) => <div style={{ height: Number(a.size) }}>
       <LayerMark active={layers.indexOf(String(a.layer))} className="h-full" />
     </div>,
-  code: (a) => jsx('LayerMark', { active: layers.indexOf(String(a.layer)) }),
+  code: (a) => jsx('LayerMark', { active: layers.indexOf(String(a.layer)), className: `h-[${a.size}px]` }),
 }

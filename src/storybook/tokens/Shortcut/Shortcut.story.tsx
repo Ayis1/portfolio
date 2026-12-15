@@ -14,6 +14,6 @@ export const shortcut: Story = {
     'On a Mac': { keys: '⌘K' },
     'One key': { keys: 'esc' },
   },
-  render: (a) => <Shortcut keys={String(a.keys)} />,
+  render: (a) => <Shortcut keys={String(a.keys || 'mod+K')} />,
   code: (a) => jsx('Shortcut', a),
 }

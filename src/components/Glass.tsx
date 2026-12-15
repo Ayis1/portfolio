@@ -58,7 +58,8 @@ export function Glass({ className = '' }: { className?: string }) {
       aria-hidden
       style={
         width
-          ? { backdropFilter: `blur(4px) url(#${id}) blur(9px) var(--glass-tone)` }
+          ? // The same blur as everywhere else, so it looks alike in every browser. Only the rim bends.
+            { backdropFilter: `blur(14px) url(#${id}) var(--glass-tone)` }
           : undefined
       }
       className={`glass absolute inset-0 -z-10 rounded-[inherit] ${className}`}

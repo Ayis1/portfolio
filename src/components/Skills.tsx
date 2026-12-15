@@ -38,7 +38,7 @@ export function Skills() {
 
       <ul ref={list} className="@container lg:-mx-8">
         {skills.map((skill, i) => (
-          <li key={skill.title} className="max-lg:border-t max-lg:border-line">
+          <li key={skill.title}>
             <Skill {...skill} layer={i} active={i === active} />
           </li>
         ))}

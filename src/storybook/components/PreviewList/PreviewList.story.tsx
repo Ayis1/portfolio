@@ -18,6 +18,7 @@ export const previewList: Story = {
   about:
     'One entry opens at a time, and the picture follows. On a phone it is a row of cards to swipe through. On the front page it plays by itself until someone reaches for it.',
   uses: ['screenshot'],
+  wide: true,
   controls: [
     { name: 'screenshots', label: 'Screenshots', type: 'toggle' },
     { name: 'autoPlay', label: 'Plays by itself', type: 'toggle', hint: 'Until the pointer or the keyboard reaches it' },

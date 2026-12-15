@@ -94,7 +94,7 @@ export function FileUpload({
   const note = { uploading: `${Math.round(progress)}% uploaded`, done: 'Uploaded', error }[status]
 
   return (
-    <Card data-part="upload" className="w-full max-w-md p-4">
+    <Card data-part="upload" className="@container w-full max-w-md p-4">
       <div className="flex items-center gap-4">
         {status === 'uploading' ? (
           <StatusBadge tone="neutral" size="large">
@@ -111,8 +111,9 @@ export function FileUpload({
             {note}
           </p>
         </div>
+        {/* On a narrow card it goes under the bar instead, so the name and the reason keep their room */}
         {status === 'error' && (
-          <Button variant="secondary" size="small" onClick={onRetry}>
+          <Button variant="secondary" size="small" className="@max-sm:hidden" onClick={onRetry}>
             Try again
           </Button>
         )}
@@ -130,6 +131,11 @@ export function FileUpload({
         <div className="overflow-hidden">
           <div className="pt-4">
             <ProgressBar label="Upload" value={progress} tone={status === 'error' ? 'bad' : 'accent'} />
+            {status === 'error' && (
+              <Button variant="secondary" size="small" fullWidth className="mt-4 @sm:hidden" onClick={onRetry}>
+                Try again
+              </Button>
+            )}
           </div>
         </div>
       </div>

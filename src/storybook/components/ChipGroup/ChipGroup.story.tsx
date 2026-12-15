@@ -1,9 +1,10 @@
 import { jsx } from '../../jsx'
-import type { Story } from '../../types'
+import type { Args, Story } from '../../types'
 import { ChipGroup } from './ChipGroup'
 
 const options = ['Everything', 'Frontend', 'Backend', 'Databases', 'Ways of working']
 const base = { value: 'Frontend', count: 4, oneLine: false }
+const shown = (a: Args) => (options.slice(0, Number(a.count)).includes(String(a.value)) ? String(a.value) : '')
 
 export const chipGroup: Story = {
   id: 'chips',
@@ -12,21 +13,22 @@ export const chipGroup: Story = {
     'A few choices, all in sight. It picks the client on the About page, and the state of every story here.',
   uses: ['chip'],
   controls: [
-    { name: 'value', label: 'Chosen', type: 'choice', options },
+    { name: 'value', label: 'Chosen', type: 'choice', options: ['none', ...options] },
     { name: 'count', label: 'Choices', type: 'range', min: 2, max: options.length },
     { name: 'oneLine', label: 'One line', type: 'toggle', hint: 'Scrolls sideways when it runs out of room' },
   ],
   states: {
     Default: base,
     'Many on one line': { ...base, count: 5, oneLine: true },
-    'None chosen': { ...base, value: '' },
+    'None chosen': { ...base, value: 'none' },
   },
   render: (a, set) => (
     <div className="grid w-full max-w-lg justify-items-center">
       <ChipGroup
         label="Skills"
         options={options.slice(0, Number(a.count))}
-        value={String(a.value)}
+        // With fewer choices the chosen one can drop out, and then none is chosen
+        value={shown(a)}
         onChange={(value) => set('value', value)}
         oneLine={Boolean(a.oneLine)}
         // Room for the shadow of a lifted chip
@@ -34,6 +36,6 @@ export const chipGroup: Story = {
       />
     </div>
   ),
-  code: ({ value, oneLine }) =>
-    jsx('ChipGroup', { label: 'Skills', options: '{skills}', value, oneLine, onChange: '{setSkill}' }),
+  code: (a) =>
+    jsx('ChipGroup', { label: 'Skills', options: '{skills}', value: shown(a), oneLine: a.oneLine, onChange: '{setSkill}' }),
 }

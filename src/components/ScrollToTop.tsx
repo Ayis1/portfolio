@@ -2,13 +2,16 @@ import { motion, useScroll } from 'motion/react'
 import { useScrolledPast } from '../scroll'
 import { IconButton } from '../storybook/tokens/IconButton/IconButton'
 
-/** Comes in once there is something to scroll back over. The ring shows how far down the page is. */
+/**
+ * Comes in once there is something to scroll back over. The ring shows how far down the page is.
+ * It steps aside while the storybook's drawer has the bottom edge.
+ */
 export function ScrollToTop() {
   const shown = useScrolledPast(600)
   const { scrollYProgress } = useScroll()
   return (
     <div
-      className={`fixed right-4 bottom-4 z-30 transition-[opacity,translate,visibility] duration-400 ease-out md:right-7 md:bottom-7 ${shown ? '' : 'invisible translate-y-6 opacity-0'}`}
+      className={`fixed right-4 bottom-4 z-30 transition-[opacity,translate,visibility] duration-400 ease-out md:right-7 md:bottom-7 [html[data-dock]_&]:invisible [html[data-dock]_&]:translate-y-6 [html[data-dock]_&]:opacity-0 ${shown ? '' : 'invisible translate-y-6 opacity-0'}`}
     >
       <IconButton
         icon="up"

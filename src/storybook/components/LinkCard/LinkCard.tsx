@@ -59,11 +59,11 @@ export function LinkCard({
         {...(to && { to, viewTransition: true, preventScrollReset: opensOver(to) })}
         onPointerMove={follow}
         onPointerLeave={rest}
-        className={`group relative grid overflow-hidden transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.2,0.9,0.3,1)] [transform:rotateX(var(--turn-x,0deg))_rotateY(var(--turn-y,0deg))_translateZ(var(--near,0px))] hover:z-10 hover:border-soft hover:shadow-pop hover:[--near:26px] motion-reduce:[transform:none] ${wide ? '@4xl:grid-cols-[1.7fr_1fr]' : 'content-start'}`}
+        className={`group relative grid overflow-hidden border-0 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.2,0.9,0.3,1)] [transform:rotateX(var(--turn-x,0deg))_rotateY(var(--turn-y,0deg))_translateZ(var(--near,0px))] hover:z-10 hover:shadow-pop hover:[--near:26px] motion-reduce:[transform:none] ${wide ? '@4xl:grid-cols-[1.7fr_1fr]' : 'content-start'}`}
       >
         <div
           style={{ viewTransitionName: transitionName }}
-          className={`overflow-hidden border-line ${wide ? 'border-b @4xl:border-r @4xl:border-b-0' : 'border-b'}`}
+          className={`overflow-hidden border-text/8 ${wide ? 'border-b @4xl:border-r @4xl:border-b-0' : 'border-b'}`}
         >
           <Screenshot
             eager={eager}
@@ -86,6 +86,11 @@ export function LinkCard({
             </ul>
           )}
         </div>
+        {/* The edge lies over the picture and lets it show through, so a white screen meets no hard line */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 rounded-[inherit] inset-ring inset-ring-text/12 transition-shadow duration-500 group-hover:inset-ring-text/20"
+        />
         {/* Light from where the pointer is */}
         <span
           aria-hidden
