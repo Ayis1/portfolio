@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { matchPath, useLocation } from 'react-router'
 import { projects } from './content'
 
@@ -145,3 +145,19 @@ document.addEventListener(
   },
   true,
 )
+
+/*
+ * A card's picture can grow into the first picture of the project it opens. That picture only
+ * takes part when a card hands one over: opened from a plain link, it is part of the sheet and
+ * slides up with it, instead of waiting on its own where it ends up.
+ */
+let handover = 0
+export function useHandOver(opening: boolean) {
+  useLayoutEffect(() => {
+    if (!opening) return
+    const html = document.documentElement
+    html.classList.add('shot-handover')
+    clearTimeout(handover)
+    handover = window.setTimeout(() => html.classList.remove('shot-handover'), 1200)
+  }, [opening])
+}

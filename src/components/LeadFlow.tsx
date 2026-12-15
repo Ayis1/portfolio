@@ -13,7 +13,7 @@ const form = [
 ]
 const client = {
   name: 'Loan provider',
-  result: 'The loan provider has a possible new customer, and the partner gets an answer.',
+  result: 'The loan provider then either rejects or accepts the application, and the user gets an answer.',
   lines: [
     '"first_name": "Sam"',
     '"last_name": "Holm"',

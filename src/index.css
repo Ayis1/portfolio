@@ -143,6 +143,9 @@
   @apply mx-auto w-full max-w-[88rem] px-5 md:px-10;
 }
 
+html.shot-handover [data-shot] {
+  view-transition-name: shot;
+}
 ::view-transition-group(shot) {
   animation-duration: 0.5s;
   animation-timing-function: cubic-bezier(0.3, 0.9, 0.3, 1);

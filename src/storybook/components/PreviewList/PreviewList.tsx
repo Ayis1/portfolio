@@ -2,7 +2,7 @@ import { motion, useInView, useMotionValue, useReducedMotion, useTransform } fro
 import { useEffect, useRef, useState } from 'react'
 import type { ElementType, ReactNode } from 'react'
 import { Link, useLocation, useViewTransitionState } from 'react-router'
-import { isClosing, isProject, opensOver } from '../../../transitions'
+import { isClosing, isProject, opensOver, useHandOver } from '../../../transitions'
 import { Icon } from '../../tokens/Icon/Icon'
 import { Screenshot } from '../../tokens/Screenshot/Screenshot'
 
@@ -117,6 +117,7 @@ export function PreviewList({ items, screenshots = true, autoPlay }: Props) {
   const { pathname } = useLocation()
   const opening =
     useViewTransitionState(current.to ?? '/#nowhere') && Boolean(current.to) && !isProject(pathname) && !isClosing()
+  useHandOver(opening)
 
   return (
     <div data-part="preview-list" className="@container w-full">

@@ -1,6 +1,6 @@
 import { useLocation, useViewTransitionState } from 'react-router'
 import type { Project } from '../content'
-import { isClosing, isProject } from '../transitions'
+import { isClosing, isProject, useHandOver } from '../transitions'
 import { LinkCard } from '../storybook/components/LinkCard/LinkCard'
 
 type Props = { project: Project; wide?: boolean; eager?: boolean }
@@ -13,6 +13,7 @@ export function ProjectCard({ project, wide, eager }: Props) {
   const leaving = useViewTransitionState(to)
   const { pathname } = useLocation()
   const opening = leaving && !isProject(pathname) && !isClosing()
+  useHandOver(opening)
   return (
     <LinkCard
       to={to}

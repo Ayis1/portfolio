@@ -46,9 +46,10 @@ export function ProjectView({ project, over }: Props) {
             </div>
           ))}
         </dl>
+        {/* Grows out of the card's picture when a card hands one over. See useHandOver. */}
         <Card
           tone="sunken"
-          style={{ viewTransitionName: 'shot' }}
+          data-shot
           className="mt-12 p-4 md:mt-16 md:p-10 lg:px-20 lg:py-14"
         >
           <ScreenStack shots={project.shots} />
