@@ -15,7 +15,9 @@ const router = createBrowserRouter([
       { path: '*', element: <NotFound /> },
     ],
   },
-])
+],
+// Where the site lives: the root locally, /portfolio on GitHub Pages
+{ basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' })
 
 export default function App() {
   return <RouterProvider router={router} />
