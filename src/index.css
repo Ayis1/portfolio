@@ -365,28 +365,6 @@ html[data-slide]::view-transition-new(root) {
   }
 }
 
-/* A lead crosses the integration along its wire, and waits inside Nodus while it is rewritten */
-.lead-dot {
-  offset-rotate: 0deg;
-  animation: lead-travel ease-in-out both;
-}
-@keyframes lead-travel {
-  from {
-    offset-distance: 0%;
-  }
-  40%,
-  60% {
-    offset-distance: 50%;
-  }
-  90% {
-    opacity: 1;
-  }
-  to {
-    offset-distance: 100%;
-    opacity: 0;
-  }
-}
-
 /* Send another: a small hop, now and then, once a lead has its answer */
 @media (prefers-reduced-motion: no-preference) {
   .lead-nudge {
@@ -415,26 +393,6 @@ html[data-slide]::view-transition-new(root) {
   }
 }
 
-/* A duplicate gets as far as Nodus, and no further */
-.lead-dot.lead-caught {
-  animation-name: lead-caught;
-}
-@keyframes lead-caught {
-  from {
-    offset-distance: 0%;
-  }
-  40%,
-  70% {
-    offset-distance: 50%;
-    opacity: 1;
-    scale: 1;
-  }
-  to {
-    offset-distance: 50%;
-    opacity: 0;
-    scale: 0.4;
-  }
-}
 .lead-shake {
   animation: lead-shake 0.4s ease-out;
 }
