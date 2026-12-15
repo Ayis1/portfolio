@@ -1,7 +1,8 @@
 import { ProjectCard } from '../components/ProjectCard'
 import { Skills } from '../components/Skills'
 import { ShowTokens } from '../components/TokenView'
-import { projects } from '../content'
+import { projects, repo } from '../content'
+import { ButtonLink } from '../storybook/tokens/Button'
 import { Storybook } from '../storybook/Storybook'
 import { PageTitle } from './Pages'
 import { Heading } from '../storybook/tokens/Heading'
@@ -35,7 +36,12 @@ export function Projects() {
           <Heading intro="Every page on this site is put together from the parts in here, so a change in one place reaches them all. Tokens are the small parts, like a button or a chip. Components are built from tokens, or do something too big for one.">
             The storybook behind this site
           </Heading>
-          <ShowTokens variant="secondary" />
+          <div className="flex flex-wrap gap-3">
+            <ShowTokens variant="secondary" />
+            <ButtonLink to={repo} variant="secondary" icon="code">
+              See the code
+            </ButtonLink>
+          </div>
         </div>
         <div className="mt-10 max-md:-mx-2 md:mt-14">
           <Storybook />

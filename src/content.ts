@@ -9,6 +9,9 @@ import sitePlans from './assets/site-plans.webp'
 
 export const email = 'johannespedersendk@gmail.com'
 
+/** Where the code for this site lives. */
+export const repo = 'https://github.com/Ayis1/portfolio'
+
 /** Every screenshot is 2040 by 1080. */
 export type Shot = { src: string; caption: string }
 

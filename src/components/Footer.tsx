@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { email } from '../content'
+import { email, repo } from '../content'
 import { Button, ButtonLink } from '../storybook/tokens/Button'
 import { Icon } from '../storybook/tokens/Icon'
 import { showToast } from '../toast'
@@ -43,6 +43,9 @@ export function Footer() {
             </ButtonLink>
             <ButtonLink to="/about" variant="quiet" size="small">
               About
+            </ButtonLink>
+            <ButtonLink to={repo} variant="quiet" size="small">
+              The code on GitHub
             </ButtonLink>
           </nav>
         </div>
