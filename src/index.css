@@ -1,0 +1,461 @@
+@import 'tailwindcss';
+
+/* Every colour comes from the theme below, so light and dark are one attribute apart. */
+@theme inline {
+  --color-*: initial;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-soft: var(--soft);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-bad: var(--bad);
+
+  /* Goes a little past the end and settles */
+  --ease-bounce: cubic-bezier(0.34, 1.6, 0.64, 1);
+
+  --shadow-lift: var(--lift);
+  --shadow-pop: var(--pop);
+
+  --font-sans: 'Lexend Variable', sans-serif;
+
+  --text-display: clamp(2.5rem, 6vw, 5.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.045em;
+  --text-title: clamp(1.9rem, 3.6vw, 3.25rem);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.035em;
+  --text-lead: clamp(1.1rem, 1.45vw, 1.35rem);
+  --text-lead--line-height: 1.5;
+  --text-lead--letter-spacing: -0.01em;
+}
+
+@layer base {
+  /* The visitor can change the accent from the front page. See theme.ts. */
+  [data-accent='green'] {
+    --accent-light: #0f7350;
+    --accent-dark: #5fcf9f;
+  }
+  [data-accent='blue'] {
+    --accent-light: #1d5fd1;
+    --accent-dark: #8ab8ff;
+  }
+  [data-accent='violet'] {
+    --accent-light: #6b3fd4;
+    --accent-dark: #bda6ff;
+  }
+  [data-accent='orange'] {
+    --accent-light: #b34a06;
+    --accent-dark: #ffab70;
+  }
+  [data-accent='pink'] {
+    --accent-light: #b5246f;
+    --accent-dark: #ff9dcb;
+  }
+
+  :root,
+  [data-theme='light'] {
+    color-scheme: light;
+    --canvas: #fafafa;
+    --surface: #ffffff;
+    --sunken: #f0f0f1;
+    --raised: #ffffff;
+    --line: #dcdce0;
+    --text: #19191b;
+    --soft: #5d5d66;
+    --accent: var(--accent-light);
+    --on-accent: #ffffff;
+    --bad: #b8223c;
+    --glint: rgb(255 255 255 / 0.95);
+    --glare: rgb(255 255 255 / 0.16);
+    --glass: rgb(255 255 255 / 0.62);
+    --glass-rim: rgb(0 0 0 / 0.08);
+    --glass-shade: rgb(0 0 0 / 0.3);
+    --glass-tone: saturate(1.8);
+    --lift: 0 1px 2px rgb(0 0 0 / 0.1), 0 6px 14px -3px rgb(0 0 0 / 0.2);
+    --pop: 0 2px 6px rgb(0 0 0 / 0.05), 0 22px 48px -18px rgb(0 0 0 / 0.28);
+  }
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --canvas: #19191b;
+    --surface: #232326;
+    --sunken: #2c2c30;
+    --raised: #404047;
+    --line: #414147;
+    --text: #f3f3f4;
+    --soft: #adadb6;
+    --accent: var(--accent-dark);
+    --on-accent: #17171a;
+    --bad: #ff8f9f;
+    --glint: rgb(255 255 255 / 0.16);
+    /* Light on a dark card shows far more, so it gets much less */
+    --glare: rgb(255 255 255 / 0.035);
+    /* Bright pictures would turn dark glass grey, so it dims what is behind it */
+    --glass: rgb(38 38 42 / 0.6);
+    --glass-rim: rgb(255 255 255 / 0.1);
+    --glass-shade: rgb(0 0 0 / 0.8);
+    --glass-tone: brightness(0.5) saturate(1.5);
+    --lift: 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 18px -3px rgb(0 0 0 / 0.65);
+    --pop: 0 2px 6px rgb(0 0 0 / 0.3), 0 24px 50px -16px rgb(0 0 0 / 0.7);
+  }
+
+  /* An element can wear another accent than the page, like the swatches do */
+  [data-theme='light'] [data-accent] {
+    --accent: var(--accent-light);
+  }
+  [data-theme='dark'] [data-accent] {
+    --accent: var(--accent-dark);
+  }
+
+  /* Room for the floating header above whatever is scrolled to */
+  html {
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-canvas font-sans font-[350] text-text antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold text-balance;
+  }
+  html {
+    /* Room for the scroll bar even while a project holds the page still, so nothing shifts */
+    scrollbar-gutter: stable;
+  }
+  ::selection {
+    @apply bg-accent text-on-accent;
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  button:not(:disabled),
+  [type='range'] {
+    cursor: pointer;
+  }
+}
+
+@utility page {
+  @apply mx-auto w-full max-w-[88rem] px-5 md:px-10;
+}
+
+::view-transition-group(shot) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+/* The header stays put and live while the page changes, so the mark can glide along it */
+[data-header] {
+  view-transition-name: site-header;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header),
+::view-transition-group(site-header) {
+  animation: none;
+}
+/* Going to another page goes back to the top, so the header settles back with the slide, not before it */
+[data-slide] .lift {
+  transition-duration: var(--slide-time) !important;
+  transition-timing-function: var(--slide-ease) !important;
+}
+/* Above the pages, and above the one flying past */
+::view-transition-group(site-header) {
+  z-index: 10;
+}
+
+/* The pages sit side by side and slide past each other. Pages.tsx sets how far and which way. */
+html[data-slide] {
+  --slide-ease: cubic-bezier(0.65, 0, 0.2, 1);
+}
+html[data-slide]::view-transition-old(root) {
+  animation: slide-away var(--slide-time) var(--slide-ease) both;
+}
+html[data-slide]::view-transition-new(root) {
+  animation: slide-in var(--slide-time) var(--slide-ease) both;
+}
+/* The page in between, when it flies past one */
+[data-passing] {
+  view-transition-name: passing;
+}
+::view-transition-new(passing) {
+  animation: pass-by var(--slide-time) var(--slide-ease) both;
+}
+@keyframes slide-away {
+  to {
+    translate: calc(var(--slide-dir) * var(--slide-far) * -100vw) 0;
+  }
+}
+@keyframes slide-in {
+  from {
+    translate: calc(var(--slide-dir) * var(--slide-far) * 100vw) 0;
+  }
+}
+@keyframes pass-by {
+  to {
+    translate: calc(var(--slide-dir) * -200vw) 0;
+  }
+}
+
+/* A project slides up over the page it was opened from, and back down. See ProjectSheet.tsx. */
+[data-sheet] {
+  view-transition-name: sheet;
+}
+.sheet-opening::view-transition-new(sheet) {
+  animation: sheet-up 0.6s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+.sheet-opening::view-transition-group(shot) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+.sheet-closing::view-transition-old(sheet) {
+  animation: sheet-down 0.42s cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+.sheet-closing [data-sheet] * {
+  view-transition-name: none !important;
+}
+@keyframes sheet-up {
+  from {
+    translate: 0 100vh;
+  }
+}
+@keyframes sheet-down {
+  to {
+    translate: 0 100vh;
+  }
+}
+
+/* A new theme opens over everything at once */
+.theme-change :is([data-header], [data-sheet], [data-passing]) {
+  view-transition-name: none;
+}
+
+/* Liquid glass: a thin tint, light caught along the rim, and a soft shadow. See Glass.tsx. */
+@layer components {
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(14px) var(--glass-tone);
+    box-shadow:
+      inset 0 0 0 1px var(--glass-rim),
+      inset 0 1.5px 1px -0.5px var(--glint),
+      0 1px 3px rgb(0 0 0 / 0.08),
+      0 14px 34px -14px var(--glass-shade);
+  }
+}
+
+/* The ring around the portrait in the header */
+.portrait-ring {
+  background: conic-gradient(
+    var(--accent),
+    color-mix(in srgb, var(--accent) 18%, transparent) 40%,
+    var(--accent) 55%,
+    color-mix(in srgb, var(--accent) 18%, transparent) 90%,
+    var(--accent)
+  );
+}
+.beat {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-ring {
+    animation: spin 5s linear infinite;
+  }
+  .beat {
+    animation: beat 0.9s ease-out;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes beat {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+/* Two quick hops, then a long rest. Waits while it is pointed at. */
+@media (prefers-reduced-motion: no-preference) {
+  .hop {
+    animation: hop 9s 5s infinite;
+  }
+  .hop:hover,
+  .hop:focus-within {
+    animation-play-state: paused;
+  }
+}
+@keyframes hop {
+  0%,
+  9.5%,
+  to {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  1% {
+    transform: scale(1.08, 0.9);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  3.2% {
+    transform: translateY(-9px) rotate(-7deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  5.2% {
+    transform: scale(1.06, 0.92);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  6.8% {
+    transform: translateY(-4px) rotate(4deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  8.2% {
+    transform: scale(1.03, 0.97);
+  }
+}
+
+/* A blink, for the eye icon */
+@keyframes blink {
+  0%,
+  100% {
+    transform: none;
+  }
+  35% {
+    transform: scaleY(0.12);
+  }
+}
+/* A number that just changed */
+@keyframes glow {
+  from {
+    color: var(--accent);
+  }
+}
+/* Fills a line from the left over the time it is given */
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Graph paper behind the working drawing on the About page */
+.blueprint {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+  background-position: center;
+}
+.tick {
+  animation: tick 0.28s cubic-bezier(0.34, 2.2, 0.64, 1);
+}
+@keyframes tick {
+  from {
+    transform: rotate(-6deg);
+  }
+}
+
+/* A lead crosses the integration, and waits in the middle while it is rewritten */
+.lead-dot {
+  left: 50%;
+  animation: lead-down ease-in-out both;
+}
+@container (min-width: 42rem) {
+  .lead-dot {
+    top: 50%;
+    animation-name: lead-across;
+  }
+}
+@keyframes lead-down {
+  from {
+    top: 0;
+  }
+  40%,
+  60% {
+    top: 50%;
+  }
+  90% {
+    opacity: 1;
+  }
+  to {
+    top: 100%;
+    opacity: 0;
+  }
+}
+@keyframes lead-across {
+  from {
+    left: 0;
+  }
+  40%,
+  60% {
+    left: 50%;
+  }
+  90% {
+    opacity: 1;
+  }
+  to {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+/* The time left on a toast. Its end closes the toast, so it must run at full length. */
+@layer components {
+  .countdown {
+    animation: countdown linear forwards;
+  }
+}
+@keyframes countdown {
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* A new theme or accent opens in a circle from what was clicked. See theme.ts. */
+/* The button itself stays on top, live, instead of being cut in half by the circle. */
+.theme-change .theme-button {
+  view-transition-name: theme-button;
+}
+::view-transition-old(theme-button) {
+  display: none;
+}
+::view-transition-new(theme-button) {
+  animation: none;
+}
+.theme-change *:not(.theme-button, .theme-button *) {
+  transition: none !important;
+}
+.theme-change::view-transition-old(root) {
+  animation: none;
+}
+.theme-change::view-transition-new(root) {
+  animation: reveal 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  mix-blend-mode: normal;
+}
+@keyframes reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x) var(--reveal-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--reveal-x) var(--reveal-y));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *:not(.countdown),
+  ::before,
+  ::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Johannes Pedersen is a full-stack developer in Aarhus, Denmark, working with React, TypeScript, Java and .NET." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Set the theme and accent before anything is painted, so the page never flashes.
+      let theme, accent
+      try {
+        theme = localStorage.getItem('theme')
+        accent = localStorage.getItem('accent')
+      } catch {}
+      document.documentElement.dataset.accent = accent ?? 'pink'
+      // Light until the visitor chooses otherwise
+      document.documentElement.dataset.theme = theme ?? 'light'
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

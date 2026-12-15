@@ -1,0 +1,9 @@
+node_modules
+dist
+*.local
+.DS_Store
+*.pdf
+
+# Loose screenshots. The ones the site uses are in src/assets
+/deplete2.jpg
+/example.jpg
