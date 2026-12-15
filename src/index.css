@@ -387,6 +387,40 @@ html[data-slide]::view-transition-new(root) {
   }
 }
 
+/* A duplicate gets as far as Nodus, and no further */
+.lead-dot.lead-caught {
+  animation-name: lead-caught;
+}
+@keyframes lead-caught {
+  from {
+    offset-distance: 0%;
+  }
+  40%,
+  70% {
+    offset-distance: 50%;
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    offset-distance: 50%;
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+.lead-shake {
+  animation: lead-shake 0.4s ease-out;
+}
+@keyframes lead-shake {
+  20%,
+  60% {
+    transform: translateX(-4px);
+  }
+  40%,
+  80% {
+    transform: translateX(4px);
+  }
+}
+
 /* The time left on a toast. Its end closes the toast, so it must run at full length. */
 @layer components {
   .countdown {
