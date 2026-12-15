@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { matchPath, useLocation } from 'react-router'
+import { projects } from './content'
 
 /*
  * Two switches for how pages change. Set one to false and that part works the way it did before:
@@ -88,3 +89,59 @@ document.addEventListener('click', (e) => {
     document.elementFromPoint(x, y)?.closest<HTMLElement>('a, button, input, label, [role=button]')?.click(),
   )
 })
+
+/*
+ * A project's pictures, loaded and decoded before its sheet opens. Otherwise the sheet slides up
+ * empty the first time, and the pictures pop in after it. They start loading as soon as a link to
+ * the project is pointed at, so they are usually ready by the time it is clicked.
+ */
+const pictures = new Map<string, Promise<unknown>>()
+const ready = new Set<string>()
+const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+
+function projectOf(target: EventTarget | null) {
+  const link = (target as Element | null)?.closest?.('a[href]')
+  if (!(link instanceof HTMLAnchorElement) || link.origin !== location.origin) return null
+  const path = link.pathname.startsWith(base) ? link.pathname.slice(base.length) || '/' : link.pathname
+  if (!opensOver(path)) return null
+  const slug = matchPath('/projects/:slug', path)!.params.slug!
+  return projects.some((p) => p.slug === slug) ? { link, slug } : null
+}
+
+function load(slug: string) {
+  if (!pictures.has(slug)) {
+    const shots = projects.find((p) => p.slug === slug)!.shots
+    const all = Promise.all(
+      shots.map(({ src }) => {
+        const picture = new Image()
+        picture.src = src
+        return picture.decode().catch(() => {})
+      }),
+    ).then(() => ready.add(slug))
+    pictures.set(slug, all)
+  }
+  return pictures.get(slug)!
+}
+
+for (const name of ['pointerover', 'focusin', 'touchstart'] as const)
+  document.addEventListener(name, (e) => {
+    const found = projectOf(e.target)
+    if (found) load(found.slug)
+  }, { passive: true })
+
+// Before the router sees the click: if the pictures aren't ready, wait a moment for them, then click again
+document.addEventListener(
+  'click',
+  (e) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    const found = projectOf(e.target)
+    if (!found || ready.has(found.slug)) return
+    e.preventDefault()
+    const go = () => {
+      ready.add(found.slug)
+      if (found.link.isConnected) found.link.click()
+    }
+    Promise.race([load(found.slug), new Promise((resolve) => setTimeout(resolve, 500))]).then(go)
+  },
+  true,
+)

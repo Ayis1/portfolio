@@ -26,7 +26,8 @@ export function ScreenStack({ shots }: { shots: Shot[] }) {
               onClick={() => go(1)}
               className="absolute inset-0 cursor-pointer overflow-hidden rounded-lg border border-line bg-surface shadow-[0_-4px_30px_rgb(0_0_0/0.12)] md:rounded-2xl"
             >
-              <Screenshot src={shot.src} alt={shot.caption} eager={i === 0} />
+              {/* All of them at once: the ones behind peek out from the start */}
+              <Screenshot src={shot.src} alt={shot.caption} eager />
             </motion.div>
           )
         })}

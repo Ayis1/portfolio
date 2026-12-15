@@ -82,14 +82,20 @@ export function Pages() {
     }
   }, [opening])
 
-  // The pictures on Projects are ready before it ever has to fly past
+  // Every project picture, loaded quietly once the page has settled: the ones on Projects are
+  // ready before it flies past, and a project's sheet opens with its pictures in place.
+  // Not for a visitor who has asked to save data. Their pictures load when a link is pointed at.
   useEffect(() => {
+    if ((navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return
     const timer = setTimeout(() => {
-      projects.forEach(({ shots }) => {
-        const picture = new Image()
-        picture.src = shots[0].src
-        picture.decode().catch(() => {})
-      })
+      projects.forEach(({ shots }) =>
+        shots.forEach(({ src }) => {
+          const picture = new Image()
+          picture.fetchPriority = 'low'
+          picture.src = src
+          picture.decode().catch(() => {})
+        }),
+      )
     }, 1500)
     return () => clearTimeout(timer)
   }, [])
