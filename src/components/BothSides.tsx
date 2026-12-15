@@ -1,7 +1,7 @@
 import { animate, motion, useMotionTemplate, useMotionValue, useTransform } from 'motion/react'
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
-import { Card } from '../storybook/tokens/Card'
-import { Icon } from '../storybook/tokens/Icon'
+import { Card } from '../storybook/tokens/Card/Card'
+import { Icon } from '../storybook/tokens/Icon/Icon'
 
 const spring = { type: 'spring', stiffness: 260, damping: 34 } as const
 const START = 52

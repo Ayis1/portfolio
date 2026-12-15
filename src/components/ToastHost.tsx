@@ -1,4 +1,4 @@
-import { Toasts } from '../storybook/components/Toasts'
+import { Toasts } from '../storybook/components/Toasts/Toasts'
 import { actOnToast, dismissToast, useToasts } from '../toast'
 
 /** Where toasts from anywhere on the site show: just under the header, at its right end. */

@@ -34,8 +34,12 @@ npm run preview   # serves the build
 ```
 src/
   storybook/
-    tokens/       the small parts, each with a .story.tsx next to it
-    components/   parts built from tokens, also with their stories
+    tokens/       the small parts, one folder each
+      Button/
+        Button.tsx        the token
+        Button.story.tsx  its story: controls, states and code
+    components/   parts built from tokens, one folder each, the same way
+    stories.ts    the list of stories, in the order the menu shows them
     Storybook.tsx the storybook on the Projects page
   components/     parts that belong to this site only, like the header and footer
   pages/          the pages, and Pages.tsx, which slides between them

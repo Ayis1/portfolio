@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import type { Toast } from './storybook/components/Toasts'
+import type { Toast } from './storybook/components/Toasts/Toasts'
 
 type Shown = Toast & { key?: string; onAction?: () => void }
 

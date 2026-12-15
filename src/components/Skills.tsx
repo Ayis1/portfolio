@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { skills } from '../content'
-import { LayerDiagram } from '../storybook/components/LayerDiagram'
-import { Skill } from '../storybook/components/Skill'
-import { Heading } from '../storybook/tokens/Heading'
+import { LayerDiagram } from '../storybook/components/LayerDiagram/LayerDiagram'
+import { Skill } from '../storybook/components/Skill/Skill'
+import { Heading } from '../storybook/tokens/Heading/Heading'
 
 /**
  * Each group of skills belongs to a layer. The last one, how I work, holds them all together.

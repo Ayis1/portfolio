@@ -1,6 +1,6 @@
 import { motion, useScroll } from 'motion/react'
 import { useScrolledPast } from '../scroll'
-import { IconButton } from '../storybook/tokens/IconButton'
+import { IconButton } from '../storybook/tokens/IconButton/IconButton'
 
 /** Comes in once there is something to scroll back over. The ring shows how far down the page is. */
 export function ScrollToTop() {

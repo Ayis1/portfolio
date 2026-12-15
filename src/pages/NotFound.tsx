@@ -1,5 +1,5 @@
-import { ButtonLink } from '../storybook/tokens/Button'
-import { Heading } from '../storybook/tokens/Heading'
+import { ButtonLink } from '../storybook/tokens/Button/Button'
+import { Heading } from '../storybook/tokens/Heading/Heading'
 
 export function NotFound() {
   return (

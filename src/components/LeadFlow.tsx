@@ -1,8 +1,8 @@
 import { useInView } from 'motion/react'
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
-import { Button } from '../storybook/tokens/Button'
-import { Card } from '../storybook/tokens/Card'
-import { Icon } from '../storybook/tokens/Icon'
+import { Button } from '../storybook/tokens/Button/Button'
+import { Card } from '../storybook/tokens/Card/Card'
+import { Icon } from '../storybook/tokens/Icon/Icon'
 
 /* The same person, written the way two different systems want it. All of it is made up. */
 const person = { Name: 'Sam Holm', Phone: '12 34 56 78', Town: 'Aarhus' }

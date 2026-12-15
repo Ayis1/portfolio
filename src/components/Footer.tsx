@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { email, repo } from '../content'
-import { Button, ButtonLink } from '../storybook/tokens/Button'
-import { Icon } from '../storybook/tokens/Icon'
-import { IconButton } from '../storybook/tokens/IconButton'
+import { Button, ButtonLink } from '../storybook/tokens/Button/Button'
+import { Icon } from '../storybook/tokens/Icon/Icon'
+import { IconButton } from '../storybook/tokens/IconButton/IconButton'
 import { showToast } from '../toast'
 import { ShowTokens } from './TokenView'
 

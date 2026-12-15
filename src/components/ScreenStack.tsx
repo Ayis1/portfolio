@@ -1,8 +1,8 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { useState } from 'react'
 import type { Shot } from '../content'
-import { Button } from '../storybook/tokens/Button'
-import { Screenshot } from '../storybook/tokens/Screenshot'
+import { Button } from '../storybook/tokens/Button/Button'
+import { Screenshot } from '../storybook/tokens/Screenshot/Screenshot'
 
 /** A pile of screenshots. The front one moves to the back when you ask for the next. */
 export function ScreenStack({ shots }: { shots: Shot[] }) {

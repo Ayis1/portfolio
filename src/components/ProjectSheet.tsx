@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import type { Project } from '../content'
 import { ProjectView } from '../pages/ProjectPage'
-import { IconButton } from '../storybook/tokens/IconButton'
+import { IconButton } from '../storybook/tokens/IconButton/IconButton'
 import { closeSheet, markClosing } from '../transitions'
 
 type Props = {

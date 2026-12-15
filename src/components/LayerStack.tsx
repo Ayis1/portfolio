@@ -17,9 +17,9 @@ import {
   type PointerEvent,
   type ReactNode,
 } from 'react'
-import { Icon } from '../storybook/tokens/Icon'
+import { Icon } from '../storybook/tokens/Icon/Icon'
 import { Ground } from './Ground'
-import { Switch } from '../storybook/tokens/Switch'
+import { Switch } from '../storybook/tokens/Switch/Switch'
 import { accents, apply, useAccent, useTheme, type Accent, type Settings } from '../theme'
 
 const WIDTH = 420

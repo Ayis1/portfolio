@@ -3,12 +3,12 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { LeadFlow } from '../components/LeadFlow'
 import { TrackedBrand } from '../components/TrackedBrand'
 import { adtraction, earlierWork, education } from '../content'
-import { ButtonLink } from '../storybook/tokens/Button'
-import { Card } from '../storybook/tokens/Card'
-import { Entry } from '../storybook/tokens/Entry'
-import { Heading } from '../storybook/tokens/Heading'
+import { ButtonLink } from '../storybook/tokens/Button/Button'
+import { Card } from '../storybook/tokens/Card/Card'
+import { Entry } from '../storybook/tokens/Entry/Entry'
+import { Heading } from '../storybook/tokens/Heading/Heading'
 import { PageTitle } from './Pages'
-import { Point } from '../storybook/tokens/Point'
+import { Point } from '../storybook/tokens/Point/Point'
 
 export function About() {
   return (

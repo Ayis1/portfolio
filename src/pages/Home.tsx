@@ -2,10 +2,10 @@ import { useState } from 'react'
 import { LayerStack } from '../components/LayerStack'
 import { Samples } from '../components/Samples'
 import { projects } from '../content'
-import { PreviewList } from '../storybook/components/PreviewList'
-import { Button, ButtonLink } from '../storybook/tokens/Button'
+import { PreviewList } from '../storybook/components/PreviewList/PreviewList'
+import { Button, ButtonLink } from '../storybook/tokens/Button/Button'
 import { PageTitle } from './Pages'
-import { Heading } from '../storybook/tokens/Heading'
+import { Heading } from '../storybook/tokens/Heading/Heading'
 
 export function Home() {
   return (

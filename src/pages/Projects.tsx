@@ -2,10 +2,10 @@ import { ProjectCard } from '../components/ProjectCard'
 import { Skills } from '../components/Skills'
 import { ShowTokens } from '../components/TokenView'
 import { projects, repo } from '../content'
-import { IconButton } from '../storybook/tokens/IconButton'
+import { IconButton } from '../storybook/tokens/IconButton/IconButton'
 import { Storybook } from '../storybook/Storybook'
 import { PageTitle } from './Pages'
-import { Heading } from '../storybook/tokens/Heading'
+import { Heading } from '../storybook/tokens/Heading/Heading'
 
 export function Projects() {
   const [platform, ...others] = projects

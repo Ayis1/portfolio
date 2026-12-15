@@ -1,7 +1,7 @@
 import { useLocation, useViewTransitionState } from 'react-router'
 import type { Project } from '../content'
 import { isClosing, isProject } from '../transitions'
-import { LinkCard } from '../storybook/components/LinkCard'
+import { LinkCard } from '../storybook/components/LinkCard/LinkCard'
 
 type Props = { project: Project; wide?: boolean; eager?: boolean }
 

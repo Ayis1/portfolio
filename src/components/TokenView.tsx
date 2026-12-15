@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { stories } from '../storybook/stories'
-import { Button, type ButtonSize, type ButtonVariant } from '../storybook/tokens/Button'
-import { IconButton } from '../storybook/tokens/IconButton'
+import { Button, type ButtonSize, type ButtonVariant } from '../storybook/tokens/Button/Button'
+import { IconButton } from '../storybook/tokens/IconButton/IconButton'
 import { showTokens, useTokenView } from '../tokenView'
 
 /** Turns the outlines below on and off. */

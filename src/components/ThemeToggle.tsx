@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { IconButton } from '../storybook/tokens/IconButton'
+import { IconButton } from '../storybook/tokens/IconButton/IconButton'
 import { hasPickedTheme, toggleTheme, useTheme } from '../theme'
 import { dismissToast, showToast } from '../toast'
 
