@@ -71,6 +71,8 @@ export function LeadFlow() {
   const [answered, setAnswered] = useState(false)
   // Some leads don't get through. Never the first one, and never more than two accepted in a row.
   const [outcome, setOutcome] = useState<Outcome>('accepted')
+  // The button hops now and then once a lead has its answer, until it has been pressed a few times
+  const [presses, setPresses] = useState(0)
   const accepted = useRef(0)
   const timers = useRef<number[]>([])
   const box = useRef<HTMLDivElement>(null)
@@ -127,7 +129,15 @@ export function LeadFlow() {
         <p className="text-lg">
           A lead for a <span className="font-semibold">{client.name.toLowerCase()}</span>
         </p>
-        <Button variant="secondary" size="small" onClick={send}>
+        <Button
+          variant="secondary"
+          size="small"
+          onClick={() => {
+            setPresses((n) => n + 1)
+            send()
+          }}
+          className={answered && presses < 3 ? 'lead-nudge' : ''}
+        >
           Send a lead
         </Button>
       </div>
