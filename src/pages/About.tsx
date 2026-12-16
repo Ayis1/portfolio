@@ -17,7 +17,7 @@ export function About() {
       <div className="page grid items-center gap-x-16 gap-y-10 pt-12 md:pt-16 lg:grid-cols-[1.1fr_1fr]">
         <Heading
           size="display"
-          intro="Most of my best work has happened next to a designer. I like the moment a drawing turns into something you can click, and I know which details are worth the extra hour, and which are not."
+          intro="My best work has happened next to a designer. I love the moment a drawing becomes something you can click, and I've learned which details are worth the extra hour."
         >
           I care how it looks and how it works
         </Heading>
@@ -27,14 +27,14 @@ export function About() {
         <Heading
           as="h2"
           size="small"
-          intro="I've built APIs, used other people's and connected the two, with plenty of databases along the way. So I can follow a problem all the way down and fix it where it starts."
+          intro="I've built my own APIs, worked with plenty of other people's, and connected the two, with a good number of databases along the way. When something breaks, I can follow it all the way down and fix it where it starts."
         >
           What happens after the click
         </Heading>
         <Heading
           as="h2"
           size="small"
-          intro="AI writes some of my code, and I read all of it. Getting an answer has become fast, so knowing whether it's a good one is the part I spend my time on."
+          intro="AI writes some of my code, and I read every line of it. Answers come quickly now. Telling a good one from a bad one is where my time goes."
         >
           AI writes, I read
         </Heading>
@@ -107,7 +107,7 @@ function Adtraction() {
       </section>
 
       <Heading as="h5" size="small" className="mt-14">
-        And the rest of it
+        And the rest of the job
       </Heading>
       <Card padded className="mt-5 grid gap-x-10 gap-y-8 md:grid-cols-2">
         {parts.map(({ title, body }) => (

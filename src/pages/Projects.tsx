@@ -32,7 +32,7 @@ export function Projects() {
 
       <section id="storybook" className="page py-20 md:py-32">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-          <Heading intro="Every page on this site is put together from the parts in here, so a change in one place reaches them all. Tokens are the small parts, like a button or a chip. Components are built from tokens, or do something too big for one.">
+          <Heading intro="Every page on this site is put together from the parts in here, so a change in one place reaches them all. Tokens are the small parts, like a button or a chip. Components are the bigger pieces, usually built from tokens.">
             The storybook behind this site
           </Heading>
           <ShowTokens variant="secondary" />

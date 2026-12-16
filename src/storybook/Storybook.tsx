@@ -589,7 +589,7 @@ function Code({ source, bare }: { source: string; bare?: boolean }) {
       showToast({ key: 'copy', tone: 'error', message: "Couldn't copy it. Select the code and copy it from there." })
       return
     }
-    showToast({ key: 'copy', tone: 'success', message: 'The code is copied.', duration: 3 })
+    showToast({ key: 'copy', tone: 'success', message: 'Code copied.', duration: 3 })
     setCopied(true)
     setTimeout(() => setCopied(false), 1500)
   }

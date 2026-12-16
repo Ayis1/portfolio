@@ -8,7 +8,7 @@ I'm Johannes Pedersen, a full-stack developer in Aarhus. The site shows the work
 
 ## What to look at
 
-- **The storybook** on the Projects page. Every story has a real component behind it, with controls, states, light and dark, and the code to use it. Tokens are the small parts, like a button or a chip. Components are built from tokens, or do something too big for one.
+- **The storybook** on the Projects page. Every story has a real component behind it, with controls, states, light and dark, and the code to use it. Tokens are the small parts, like a button or a chip. Components are the bigger pieces, usually built from tokens.
 - **Show the tokens**, the eye in the header. It outlines every part of the page that comes from the storybook, and links each one to its story.
 - **The front page card.** Change the theme or the accent on it, and follow the change from the screen down through the components, the API and the database. Put it together to see it as one card again.
 - **Moving between pages.** The pages sit side by side and slide past each other, and projects open as a sheet over the page you came from. Both use the View Transitions API.

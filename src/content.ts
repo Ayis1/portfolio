@@ -62,7 +62,7 @@ export const projects: Project[] = [
       },
       {
         title: 'Integrations',
-        body: "Connected clients' own systems to the platform, from the first talk with the client to partners sending leads.",
+        body: "Connected clients' own systems to the platform, from the first conversation with the client to the first leads coming in.",
       },
       {
         title: 'Tracking',
@@ -76,15 +76,15 @@ export const projects: Project[] = [
       },
       {
         heading: 'From the button to the database',
-        body: 'I worked on both sides of the platform. When a page needs something new, I can add it to the database, expose it through the API and build the part that shows it. That means fewer handovers, and fewer surprises when the pieces meet.',
+        body: 'I worked on both sides of the platform. When a page needed something new, I could add it to the database, expose it through the API and build the part that showed it. That meant fewer handovers, and fewer surprises when the pieces met.',
       },
       {
         heading: "Other people's systems",
-        body: 'Every client has their own system, with its own rules and its own bad days. I helped build numerous integrations that take in a lead from a partner, handle it on our side and pass it on to the client. I talked to the clients, wrote the code and helped partners get started. The hard part is rarely the happy path. It is what happens when the other end answers late, or not at all.',
+        body: 'Every client has their own system, with its own rules and its own bad days. I helped build many integrations that take in a lead from a partner, handle it on our side and pass it on to the client. I talked to the clients, wrote the code and helped the partners get started. The hard part is rarely the happy path. It is what happens when the other end answers late, or not at all.',
       },
       {
         heading: 'Every click counts',
-        body: 'Partners are paid for the sales they bring in, so tracking is the heart of the product. A mistake there means somebody is missing money. It taught me to test properly, and to read my own code as if someone else had written it.',
+        body: 'Partners are paid for the sales they bring in, so tracking is the heart of the product. A mistake there means someone doesn\'t get paid. It taught me to test properly, and to read my own code as if someone else had written it.',
       },
     ],
   },
@@ -94,7 +94,7 @@ export const projects: Project[] = [
     role: 'Lead developer',
     line: 'The public face of a European marketing platform. I was the lead developer, from the first component to launch.',
     intro:
-      'adtraction.com is the first thing new brands and partners see, across 13 countries. I was the lead developer on the project, and built it together with the designers, from the first component to launch.',
+      'adtraction.com is where new brands and partners in 13 countries first meet Adtraction. As lead developer, I built it together with the designers, from the very first component to the day it went live.',
     link: { href: 'https://adtraction.com', label: 'Visit adtraction.com' },
     facts: [
       ['Role', 'Lead developer'],
@@ -111,7 +111,7 @@ export const projects: Project[] = [
     points: [
       {
         title: 'Led the build',
-        body: 'Was the lead developer on the project, and saw it across the finish line.',
+        body: 'Planned the work, set the priorities and saw the site through to launch.',
       },
       {
         title: 'Design system',
@@ -119,7 +119,7 @@ export const projects: Project[] = [
       },
       {
         title: 'Pages',
-        body: 'Combined those components into complete pages, such as the home page, pricing and brand directory.',
+        body: 'Combined those components into complete pages, such as the home page, pricing and the brand directory.',
       },
       {
         title: 'Content',
@@ -149,11 +149,11 @@ export const projects: Project[] = [
     slug: 'deplete',
     title: 'Deplete',
     role: 'Hobby project',
-    line: 'A tool for World of Warcraft that tells you who to invite before the dungeon starts. I made it to use with my friends.',
+    line: 'A tool for World of Warcraft that tells you who to invite before the dungeon starts. I built it for my friends and me.',
     intro:
       'In a timed dungeon, one bad invite can cost the group the whole run. Deplete looks players up, compares them and gives you a straight recommendation. I made it for evenings with my friends, so there is no public version.',
     facts: [
-      ['Role', 'My own project'],
+      ['Role', 'Design and development'],
       ['Made for', 'Playing with friends'],
       ['Data from', 'Raider.IO, Warcraft Logs and the Blizzard API'],
       ['Used for', 'Choosing who to invite'],
@@ -188,7 +188,7 @@ export const projects: Project[] = [
       },
       {
         heading: 'Fast, because the group is waiting',
-        body: 'Nobody wants to type names while four people are standing around. That is why you can paste a list from anywhere in the app, and why a screenshot is enough to import the applicants.',
+        body: 'Nobody wants to type names while four people wait. That is why you can paste a list from anywhere in the app, and why a screenshot is enough to import the applicants.',
       },
     ],
   },
@@ -215,7 +215,7 @@ export const skills = [
   },
   {
     title: 'Ways of working',
-    body: 'I test my work before it moves on, and speak up when something could be better. AI helps me every day, and I check what it writes.',
+    body: 'I test my work before I hand it on, and I speak up when something could be better. I use AI every day, and I check everything it writes.',
     main: ['Testing', 'Scrum'],
     more: ['Code review', 'System integration', 'Distributed systems', 'AI-assisted development', 'Technical support'],
   },
@@ -226,44 +226,44 @@ export const adtraction = {
   where: 'Adtraction',
   what: 'Full-stack developer',
   intro:
-    'This is where I became the developer I am. I joined when the company was still called Adservice, and stayed for three and a half years. I worked on every layer of a platform that brands and partners across Europe rely on, connected it to the systems our clients run on, and led the build of the website that represents it.',
+    'This is where I grew the most as a developer. I joined while the company was still called Adservice, and stayed for three and a half years. In that time I worked on every layer of a platform that brands and partners across Europe rely on, connected it to our clients\' own systems, and led the development of the public website.',
   integrations: {
     title: 'Connecting clients with the people they want to reach',
     body: [
       "A loan provider wants more customers. On the Nodus platform, partners find those people, and an integration carries each lead straight into the client's own system.",
-      'This was a big part of my work. I helped build numerous integrations, and I was there for the whole journey: from talking to the client, through the code, to partners sending leads through it.',
+      'Integrations were a big part of my job. I helped build many of them, and followed each one the whole way: from the first conversation with the client, through the code, to the first leads coming in from partners.',
     ],
     steps: [
       {
         title: 'Talk to the client',
-        body: 'I talked to the clients myself, to learn what their system needs and turn it into a plan we could build.',
+        body: 'I spoke with the clients directly to understand what their system needed, and turned that into a plan we could build.',
       },
       {
         title: 'Build the integration',
-        body: 'I connected their API to Nodus, and got every field, format and rule their system expects exactly right.',
+        body: 'I connected their API to Nodus and made sure every field, format and rule matched what their system expected.',
       },
       {
         title: 'Get partners started',
-        body: 'I helped partners get set up on the new integration, so their leads could start coming in.',
+        body: 'I helped partners get set up on the new integration, so their leads could start flowing.',
       },
     ],
   },
   parts: [
     {
       title: 'Lead developer on the website',
-      body: 'I led the build of adtraction.com, from the first component to launch. I worked side by side with the designers, and saw it across the finish line.',
+      body: 'I led the development of adtraction.com, from the first component to launch, working side by side with the designers the whole way.',
     },
     {
       title: 'The platform, front to back',
       body: 'I built components, design tokens and complete pages, and developed and maintained the backend that feeds them.',
     },
     {
-      title: 'Tracking people get paid by',
+      title: 'Tracking that pays people',
       body: 'I developed and maintained the tracking that shows who earned what. There is no room for "almost right" in that code.',
     },
     {
-      title: 'A better way to work',
-      body: 'I spoke up when something could work better, in the product or in how we worked, and kept the solutions practical. AI became a natural part of my day.',
+      title: 'Making things better',
+      body: 'When something could work better, in the product or in how we worked, I said so and came with a practical way to fix it. AI also became a natural part of my day.',
     },
   ],
 }
@@ -273,7 +273,7 @@ export const earlierWork = [
     when: 'April 2021 to November 2022',
     where: 'Dell',
     what: 'Technical support, Turku',
-    body: 'I helped business customers with software and hardware by chat, email and phone, and turned technical problems into answers they could use. Explaining a confusing screen over the phone changes how you build the next one.',
+    body: 'I helped business customers with software and hardware by chat, email and phone, and turned technical problems into answers they could use. Talking someone through a confusing screen over the phone changes how you build the next one.',
   },
   {
     when: 'August 2020 to January 2021',
@@ -285,7 +285,7 @@ export const earlierWork = [
     when: 'February to May 2019',
     where: 'Logimatic',
     what: 'Developer intern, Aalborg',
-    body: 'My first internship. I helped improve the dialog windows in Logia, a picking and warehouse system used in many Danish warehouses.',
+    body: 'My first internship. I helped improve the dialog windows in Logia, a picking and warehouse management system used across Denmark.',
   },
 ]
 
@@ -294,12 +294,12 @@ export const education = [
     when: '2019 to 2021',
     where: "Bachelor's degree in software development",
     what: 'UCL University College, Vejle',
-    body: 'Integration, architecture and large, data-heavy distributed systems, with microservices in .NET Core, testing, databases and machine learning.',
+    body: 'Integration, architecture and large, data-heavy distributed systems, along with microservices in .NET Core, testing, databases and machine learning.',
   },
   {
     when: '2017 to 2019',
     where: 'AP degree in computer science',
     what: 'University College of Northern Denmark',
-    body: 'How software is built and designed, from architecture to distributed programming and networks. This is where it started.',
+    body: 'How software is designed and built, from architecture to distributed programming and networks. This is where it started.',
   },
 ]

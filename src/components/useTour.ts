@@ -116,24 +116,27 @@ export function useTour(
           }),
         )
       }
-      // The list follows every mouse move on the page while it is dragged. Only the cursor's
-      // own moves count, so the visitor's real mouse elsewhere can't pull the row away.
+      // The list follows every mouse move on the page while it is dragged, the visitor's real mouse
+      // too, from anywhere. So when that mouse moves, the cursor lets go at once. Only that one move
+      // is held back, so it can't pull the row: holding back more would freeze the rest of the page.
       const shield = (e: PointerEvent) => {
-        if (e.isTrusted) e.stopImmediatePropagation()
+        if (!e.isTrusted) return
+        e.stopImmediatePropagation()
+        letGo?.()
       }
       addEventListener('pointermove', shield, true)
       send('pointerdown', handle)
       letGo = () => {
         letGo = null
-        send('pointerup', window)
         removeEventListener('pointermove', shield, true)
+        send('pointerup', window)
       }
       await rest(120)
-      await glide(at.x, at.y + rows * 64, 520 + Math.abs(rows) * 260, () =>
-        send('pointermove', window),
-      )
+      await glide(at.x, at.y + rows * 64, 520 + Math.abs(rows) * 260, () => {
+        if (letGo) send('pointermove', window)
+      })
       await rest(160)
-      letGo()
+      letGo?.()
       await rest(900)
     }
 

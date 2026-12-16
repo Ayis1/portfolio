@@ -27,7 +27,7 @@ export function Footer() {
             <div>
             <p className="text-lg text-pretty text-soft">
               This footer is built from my storybook too. Show the tokens to see which parts, here
-              and on the rest of the page.
+              and everywhere else on the page.
             </p>
             <div className="mt-4">
               <ShowTokens variant="secondary" size="small" />
@@ -188,7 +188,7 @@ function Contact() {
       showToast({ key: 'copy', tone: 'error', message: "Couldn't copy it. Select the address and copy it from there." })
       return
     }
-    showToast({ key: 'copy', tone: 'success', message: 'The address is copied.', duration: 3 })
+    showToast({ key: 'copy', tone: 'success', message: 'Address copied.', duration: 3 })
     setCopied(true)
     setTimeout(() => setCopied(false), 1600)
   }

@@ -26,11 +26,11 @@ export function Samples() {
   return (
     <section className="page grid items-center gap-x-16 gap-y-10 pb-20 md:pb-36 lg:grid-cols-[1fr_1.5fr]">
       <div>
-        <Heading intro="Every button, card and heading on this site comes from my storybook. These four play by themselves until you take over, and the rest light up on the page when you show the tokens.">
+        <Heading intro="Every button, card and heading on this site comes from my own storybook. The four here play by themselves until you take over. Show the tokens to see where the rest are used.">
           Samples from my storybook
         </Heading>
         <div className="mt-8 flex flex-wrap gap-3">
-          <ButtonLink to="/projects#storybook">Explore stories</ButtonLink>
+          <ButtonLink to="/projects#storybook">Open the storybook</ButtonLink>
           <ShowTokens variant="secondary" />
         </div>
       </div>
@@ -75,7 +75,7 @@ export function Samples() {
           className="relative isolate grid gap-4 md:grid-cols-2"
         >
           <Sample id="button" name="Button" kind="Token">
-            <ButtonDemo args={{ ...buttonArgs, size: 'medium' }} />
+            <ButtonDemo args={{ ...buttonArgs, size: 'medium', saves: true }} />
           </Sample>
           <Sample id="slider" name="Slider" kind="Token">
             <div className="w-full max-w-xs">

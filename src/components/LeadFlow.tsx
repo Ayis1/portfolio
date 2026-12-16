@@ -183,24 +183,24 @@ const outcomes: Record<
   declined: {
     decision: 'Declined',
     answer: 'Declined',
-    result: "The loan provider checks the person's personal number and declines it. Nodus passes the answer back, and the partner tells the user.",
+    result: "The loan provider checks the applicant's personal number and declines. Nodus passes the answer back, and the partner lets the user know.",
   },
   duplicate: {
     flag: 'Seen before',
     answer: 'Duplicate',
-    result: "This loan provider doesn't accept duplicates, and Nodus has had this lead before, so it doesn't send it any further. The partner is told why.",
+    result: "This loan provider doesn't accept duplicates, and Nodus has seen this lead before, so it goes no further. The partner is told why.",
   },
   amount: {
     flag: 'Over the limit',
     wrong: { row: AMOUNT, value: (lead) => lead.tooMuch },
     answer: 'Invalid amount',
-    result: "The amount is more than this loan provider lends, which the partner's form should not allow. Nodus stops it and tells the partner why.",
+    result: "The amount is more than this loan provider lends, which the partner's form shouldn't have allowed. Nodus stops it and tells the partner why.",
   },
   phone: {
     flag: 'Invalid phone',
     wrong: { row: PHONE, value: (lead) => lead.shortPhone },
     answer: 'Invalid phone',
-    result: "The phone number is a digit short of what the loan provider accepts. Nodus checks it against the loan provider's rules, rejects it before it is sent, and tells the partner why.",
+    result: "The phone number is one digit short. Nodus checks every lead against the loan provider's rules, so it rejects this one before it is sent and tells the partner why.",
   },
 }
 /** The leads Nodus stops itself, so the client never sees them. */
