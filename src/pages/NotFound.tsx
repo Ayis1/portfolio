@@ -1,10 +1,11 @@
 import { ButtonLink } from '../storybook/tokens/Button/Button'
 import { Heading } from '../storybook/tokens/Heading/Heading'
+import { titled } from './Pages'
 
 export function NotFound() {
   return (
     <div className="page py-24 md:py-40">
-      <title>Page not found</title>
+      <title>{titled('Page not found')}</title>
       <Heading size="display" intro="The link may be old or mistyped.">
         That page isn't here
       </Heading>

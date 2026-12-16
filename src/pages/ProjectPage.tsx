@@ -7,6 +7,7 @@ import { Card } from '../storybook/tokens/Card/Card'
 import { Heading } from '../storybook/tokens/Heading/Heading'
 import { Point } from '../storybook/tokens/Point/Point'
 import { NotFound } from './NotFound'
+import { titled } from './Pages'
 
 export function ProjectPage() {
   const { slug } = useParams()
@@ -28,7 +29,7 @@ export function ProjectView({ project, over }: Props) {
   const next = projects[(index + 1) % projects.length]
   return (
     <article key={project.slug}>
-      <title>{project.title}</title>
+      <title>{titled(project.title)}</title>
       <div className="page pt-12 md:pt-20">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
           <Heading size="display" intro={project.intro}>

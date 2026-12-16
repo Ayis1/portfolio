@@ -23,9 +23,13 @@ const FAR = 1.1
 
 const Behind = createContext(false)
 
+/** What the browser tab says: the page, then my name. With no page, the front page's title. */
+export const titled = (page?: string) =>
+  page ? `${page} · Johannes Pedersen` : 'Johannes Pedersen · Full-stack developer'
+
 /** The title of a page, unless the page is only showing behind a project. */
-export function PageTitle({ children }: { children: string }) {
-  return useContext(Behind) ? null : <title>{children}</title>
+export function PageTitle({ children }: { children?: string }) {
+  return useContext(Behind) ? null : <title>{titled(children)}</title>
 }
 
 type Trip = { dir: number; far: number; id: number }
@@ -96,6 +100,8 @@ export function Pages() {
           picture.decode().catch(() => {})
         }),
       )
+      // The storybook too, so it is ready by the time Projects slides in
+      import('../storybook/Storybook').catch(() => {})
     }, 1500)
     return () => clearTimeout(timer)
   }, [])

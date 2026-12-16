@@ -10,7 +10,7 @@ import { Heading } from '../storybook/tokens/Heading/Heading'
 export function Home() {
   return (
     <>
-      <PageTitle>Johannes' portfolio</PageTitle>
+      <PageTitle />
       {/* The dotted ground under the stack reaches past the edge of a small window */}
       <div className="overflow-x-clip">
         <Hero />

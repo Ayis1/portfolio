@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { useNavigate } from 'react-router'
-import { stories } from '../storybook/stories'
 import { Button, type ButtonSize, type ButtonVariant } from '../storybook/tokens/Button/Button'
 import { IconButton } from '../storybook/tokens/IconButton/IconButton'
 import { showTokens, useTokenView } from '../tokenView'
@@ -42,11 +41,21 @@ export function TokenSwitch() {
   )
 }
 
-export function TokenView() {
-  return useTokenView() ? <Outlines /> : null
-}
+/** Story names, for the labels. They come with the storybook, so they load the first time the tokens are shown. */
+let names: Map<string, string> | null = null
+const loadNames = () =>
+  import('../storybook/stories').then(({ stories }) => {
+    names = new Map(stories.map(({ id, name }) => [id, name]))
+  })
 
-const names = new Map(stories.map(({ id, name }) => [id, name]))
+export function TokenView() {
+  const shown = useTokenView()
+  const [ready, setReady] = useState(names !== null)
+  useEffect(() => {
+    if (shown && !ready) loadNames().then(() => setReady(true))
+  }, [shown, ready])
+  return shown && ready ? <Outlines /> : null
+}
 const GAP = 4
 const LABEL_HEIGHT = 22
 
@@ -186,7 +195,7 @@ function createMark(part: HTMLElement, below: boolean): Mark {
   label.type = 'button'
   label.tabIndex = -1
   label.dataset.story = id
-  label.textContent = names.get(id) ?? id
+  label.textContent = names?.get(id) ?? id
   label.className = `pointer-events-auto absolute ${below ? 'top-full' : 'bottom-full'} h-5.5 rounded-md bg-accent px-1.5 text-xs font-medium whitespace-nowrap text-on-accent transition-[scale] duration-150 hover:scale-110 ${below ? 'origin-top-left' : 'origin-bottom-left'}`
   box.append(label)
   return { box, label, width: 0 }

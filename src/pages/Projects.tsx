@@ -1,10 +1,13 @@
+import { lazy, Suspense } from 'react'
 import { ProjectCard } from '../components/ProjectCard'
 import { Skills } from '../components/Skills'
 import { ShowTokens } from '../components/TokenView'
 import { projects } from '../content'
-import { Storybook } from '../storybook/Storybook'
 import { PageTitle } from './Pages'
 import { Heading } from '../storybook/tokens/Heading/Heading'
+
+/** The biggest part of the site, so it loads on its own instead of with the front page. */
+const Storybook = lazy(() => import('../storybook/Storybook').then((m) => ({ default: m.Storybook })))
 
 export function Projects() {
   const [platform, ...others] = projects
@@ -38,7 +41,10 @@ export function Projects() {
           <ShowTokens variant="secondary" />
         </div>
         <div className="mt-10 max-md:-mx-2 md:mt-14">
-          <Storybook />
+          {/* Holds roughly the storybook's room while it loads, so the page below doesn't jump */}
+          <Suspense fallback={<div className="h-[44rem] rounded-3xl bg-sunken" />}>
+            <Storybook />
+          </Suspense>
         </div>
       </section>
     </>
