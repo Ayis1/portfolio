@@ -100,7 +100,7 @@ export function Storybook() {
           ref={nav}
           layoutScroll
           aria-label="Components"
-          className="relative isolate flex gap-1 overflow-x-auto border-line bg-sunken p-3 [scrollbar-width:thin] max-lg:border-b lg:absolute lg:inset-0 lg:flex-col lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-contain lg:border-r lg:p-4"
+          className="relative isolate flex gap-1 overflow-x-auto border-line bg-sunken p-3 select-none [scrollbar-width:thin] max-lg:border-b lg:absolute lg:inset-0 lg:flex-col lg:overflow-x-hidden lg:overflow-y-auto lg:overscroll-contain lg:border-r lg:p-4"
         >
           {storyGroups.map(({ title, stories }) => (
             <div key={title} className="flex gap-1 lg:mb-6 lg:flex-col">
@@ -240,7 +240,7 @@ const Workbench = memo(function Workbench({ story, work, setWork, onSelect }: Wo
         value={picked}
         onChange={reset}
         oneLine
-        className="px-5 pt-1 pb-6 md:px-8 lg:hidden"
+        className="px-5 pt-1 pb-6 select-none md:px-8 lg:hidden"
       />
 
       <div className="bg-sunken p-3 md:p-5">
@@ -287,7 +287,8 @@ type ControlsProps = {
 
 function Controls({ story, args, set, dirty, onReset, dark, onDark, phone, onPhone, columns }: ControlsProps) {
   return (
-    <div className="min-w-0">
+    // Like an app's settings, its words aren't for selecting. What is typed in a field still is.
+    <div className="min-w-0 select-none [&_:is(input,textarea)]:select-text">
       <div className="flex h-10 items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           {/* In the drawer, its tab says it */}
@@ -507,7 +508,7 @@ function Family({ story, onSelect }: { story: Story; onSelect: (id: string) => v
   if (rows.every(({ related }) => related.length === 0)) return null
   // Beside the heading on wide screens, lined up on the right
   return (
-    <div className="mt-4 grid content-start gap-2.5 xl:mt-1.5 xl:justify-items-end">
+    <div className="mt-4 grid content-start gap-2.5 select-none xl:mt-1.5 xl:justify-items-end">
       {rows.map(
         ({ title, related }) =>
           related.length > 0 && (
@@ -596,7 +597,7 @@ function Code({ source, bare }: { source: string; bare?: boolean }) {
   return (
     <div className="relative flex min-w-0 flex-col gap-4">
       {/* Bare, the button sits in the corner of the code */}
-      <div className={bare ? 'absolute top-3 right-3 z-10' : 'flex h-10 items-center justify-between gap-4'}>
+      <div className={`select-none ${bare ? 'absolute top-3 right-3 z-10' : 'flex h-10 items-center justify-between gap-4'}`}>
         {!bare && <h4 className="text-xl font-semibold tracking-tight">Code</h4>}
         <Button variant="secondary" size="small" status={copied ? 'done' : 'idle'} onClick={copy}>
           Copy

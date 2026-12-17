@@ -240,14 +240,31 @@ export function LeadFlow() {
   const [lead, setLead] = useState(makeLead)
   // The button hops now and then once a lead has its answer, until it has been pressed a few times
   const [presses, setPresses] = useState(0)
+  // A lead on its way: no other can be sent until it has its answer
+  const [busy, setBusy] = useState(false)
+  const running = useRef(false)
+  const sent = useRef(false)
   const offers = useRef(0)
   const timers = useRef<number[]>([])
   const box = useRef<HTMLDivElement>(null)
   const seen = useInView(box, { once: true, amount: 0.6 })
 
-  const stop = () => timers.current.forEach(clearTimeout)
+  const stop = () => {
+    timers.current.forEach(clearTimeout)
+    timers.current = []
+    running.current = false
+    sent.current = false
+  }
+  const done = () => {
+    running.current = false
+    setBusy(false)
+    setAnswered(true)
+  }
   const send = useCallback(() => {
-    stop()
+    if (running.current) return
+    running.current = true
+    sent.current = true
+    setBusy(true)
     const roll = Math.random()
     const next: Outcome =
       offers.current === 0 || (offers.current < 2 && roll < 0.4)
@@ -269,19 +286,20 @@ export function LeadFlow() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       if (through) setLanded(ROWS)
       setDecided(true)
-      return setAnswered(true)
+      return done()
     }
     setRun((n) => n + 1)
     // Through to the client line by line, then the answer goes back. A stopped lead turns at Nodus.
     timers.current = [
       ...(through ? from.map((_, i) => window.setTimeout(() => setLanded(i + 1), lands(i))) : []),
       window.setTimeout(() => setDecided(true), through ? DECIDED : CAUGHT),
-      window.setTimeout(() => setAnswered(true), answers(!through)),
+      window.setTimeout(done, answers(!through)),
     ]
   }, [])
 
   useEffect(() => {
-    if (seen) send()
+    // Only the first time it comes into view, and not if a lead was already sent by hand
+    if (seen && !sent.current) send()
     return stop
   }, [seen, send])
 
@@ -297,6 +315,7 @@ export function LeadFlow() {
         <Button
           variant="secondary"
           size="small"
+          status={busy ? 'loading' : 'idle'}
           onClick={() => {
             setPresses((n) => n + 1)
             send()
@@ -599,13 +618,16 @@ type DotProps = { path: string; delay: number; duration: number; easing: string;
  */
 function Dot({ path, delay, duration, easing, tone = 'bg-accent' }: DotProps) {
   const ball = useRef<HTMLSpanElement>(null)
+  // Once per dot, which is once per send. When the wires are measured again mid-run, as the card
+  // changes height, the dot carries on along the new path instead of starting over.
+  const timing = useRef({ delay, duration, easing })
   useLayoutEffect(() => {
     const motion = ball.current!.animate(
       [{ offsetDistance: '0%' }, { offsetDistance: '100%' }],
-      { duration, delay, easing, fill: 'both' },
+      { ...timing.current, fill: 'both' },
     )
     return () => motion.cancel()
-  }, [path, delay, duration, easing])
+  }, [])
   return (
     <span
       ref={ball}
